@@ -1,1111 +1,862 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="superhuman">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="落以的个人主页 - 专注 STM32 + FreeRTOS 嵌入式开发">
-    <title>落以 · 个人主页</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='20' y='20' width='60' height='60' fill='%23ff775f' stroke='%23151515' stroke-width='10' transform='rotate(45 50 50)'/></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f6f5ef;
-            --surface: #ffffff;
-            --ink: #151515;
-            --muted: #666560;
-            --line: #dedbd0;
-            --soft: #ece9de;
-            
-            --coral: #ff775f;
-            --mint: #87e6c0;
-            --sky: #92cfff;
-            --yellow: #f2d95c;
-            
-            --shadow: 0 20px 60px rgba(17, 17, 17, 0.1);
-            --radius: 8px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        body.is-dialog-open {
-            overflow: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-            border: none;
-            background: none;
-            cursor: pointer;
-        }
-
-        .site-shell {
-            min-height: 100vh;
-        }
-
-        /* ─── Header ─── */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 24px;
-            padding: 16px 32px;
-            background: rgba(246, 245, 239, 0.82);
-            border-bottom: 1px solid rgba(222, 219, 208, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-
-        .brand-mark {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1rem;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-        }
-
-        .brand-mark__dot {
-            width: 11px;
-            height: 11px;
-            background: var(--coral);
-            border: 2px solid var(--ink);
-            transform: rotate(45deg);
-        }
-
-        .main-nav {
-            display: flex;
-            justify-content: center;
-            gap: 28px;
-            color: var(--muted);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .main-nav a {
-            transition: color 180ms ease;
-        }
-
-        .main-nav a:hover {
-            color: var(--ink);
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .icon-link {
-            padding: 8px 16px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.62);
-            font-size: 0.9rem;
-            font-weight: 700;
-            transition: color 180ms ease, background 180ms ease;
-        }
-
-        .icon-link:hover {
-            background: var(--surface);
-            color: var(--ink);
-        }
-
-        /* ─── Hero ─── */
-        .hero-section {
-            position: relative;
-            min-height: 85svh;
-            display: grid;
-            align-items: end;
-            gap: 32px;
-            padding: 96px 32px 40px;
-            overflow: hidden;
-            border-bottom: 1px solid var(--line);
-        }
-
-        #motionCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.8;
-            z-index: 0;
-        }
-
-        .hero-content,
-        .hero-meta {
-            position: relative;
-            z-index: 1;
-            max-width: 1120px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .eyebrow {
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        h1, h2, h3, p {
-            margin-top: 0;
-        }
-
-        h1 {
-            margin-bottom: 24px;
-            font-size: clamp(3.5rem, 8vw, 6.5rem);
-            line-height: 1.05;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-copy {
-            max-width: 680px;
-            margin-bottom: 36px;
-            color: #31312d;
-            font-size: 1.25rem;
-            line-height: 1.6;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .button {
-            min-height: 48px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            border: 1px solid var(--ink);
-            border-radius: 999px;
-            font-weight: 700;
-            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-        }
-
-        .button:hover {
-            transform: translateY(-3px);
-        }
-
-        .button--primary {
-            background: var(--ink);
-            color: var(--surface);
-            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.16);
-        }
-
-        .button--ghost {
-            background: rgba(255, 255, 255, 0.42);
-            color: var(--ink);
-        }
-
-        .hero-meta {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1px;
-            border: 1px solid rgba(21, 21, 21, 0.12);
-            background: rgba(21, 21, 21, 0.12);
-            border-radius: var(--radius);
-            overflow: hidden;
-            margin-top: 40px;
-        }
-
-        .hero-meta div {
-            padding: 20px 24px;
-            background: rgba(255, 255, 255, 0.68);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-
-        .hero-meta span {
-            display: block;
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .hero-meta strong {
-            display: block;
-            margin-top: 6px;
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        /* ─── Sections ─── */
-        .section-block {
-            max-width: 1184px;
-            margin: 0 auto;
-            padding: 92px 32px;
-        }
-
-        .section-heading {
-            max-width: 720px;
-            margin-bottom: 40px;
-        }
-
-        .section-heading h2 {
-            margin-bottom: 16px;
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-        }
-
-        .section-heading p:not(.eyebrow) {
-            color: var(--muted);
-            font-size: 1.1rem;
-        }
-
-        /* ─── Work Grid ─── */
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .project-card {
-            display: flex;
-            min-height: 100%;
-            flex-direction: column;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.62);
-            overflow: hidden;
-            transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(21, 21, 21, 0.42);
-            box-shadow: var(--shadow);
-        }
-
-        .work-visual {
-            position: relative;
-            min-height: 240px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-        }
-
-        .work-visual::before {
-            content: "";
-            position: absolute;
-            inset: 18px;
-            border: 1px solid rgba(21, 21, 21, 0.24);
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .work-visual::after {
-            content: "";
-            position: absolute;
-            inset: auto 18px 28px 18px;
-            height: 38px;
-            border-width: 0 0 1px;
-            border-style: solid;
-            border-color: rgba(21, 21, 21, 0.24);
-            background: linear-gradient(90deg, rgba(21, 21, 21, 0.12) 0 12%, transparent 12% 16%, rgba(21, 21, 21, 0.12) 16% 48%, transparent 48% 52%, rgba(21, 21, 21, 0.12) 52% 70%, transparent 70%);
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .work-visual--sky { 
-            background-color: color-mix(in srgb, var(--sky) 48%, var(--surface));
-            background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: -1px -1px;
-        }
-        .work-visual--mint { 
-            background-color: color-mix(in srgb, var(--mint) 52%, var(--surface)); 
-            background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: -1px -1px;
-        }
-        .work-visual--yellow { 
-            background-color: color-mix(in srgb, var(--yellow) 58%, var(--surface)); 
-            background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: -1px -1px;
-        }
-        .work-visual--coral { 
-            background-color: color-mix(in srgb, var(--coral) 48%, var(--surface)); 
-            background-image: linear-gradient(rgba(21, 21, 21, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 21, 21, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: -1px -1px;
-        }
-
-        .visual-content {
-            position: relative;
-            z-index: 3;
-            max-width: 85%;
-        }
-
-        .visual-label {
-            display: block;
-            font-size: 4.5rem;
-            line-height: 1;
-            font-weight: 800;
-            color: rgba(21, 21, 21, 0.9);
-            margin-bottom: 4px;
-            letter-spacing: -0.02em;
-        }
-
-        .visual-title {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: rgba(21, 21, 21, 0.9);
-            margin-bottom: 2px;
-            letter-spacing: 0.02em;
-        }
-
-        .visual-subtitle {
-            display: block;
-            font-size: 0.65rem;
-            font-weight: 800;
-            color: rgba(21, 21, 21, 0.5);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            margin-bottom: 12px;
-        }
-
-        .visual-desc {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: rgba(21, 21, 21, 0.65);
-            line-height: 1.5;
-            max-width: 220px;
-        }
-
-        .visual-wave {
-            position: absolute;
-            z-index: 2;
-            right: 28px;
-            top: 40px;
-            width: 30%;
-            height: 45%;
-            border: 1.5px solid rgba(21, 21, 21, 0.8);
-            border-left: 0;
-            opacity: 0.6;
-            transform: skewX(-10deg);
-            animation: waveNudge 3.6s ease-in-out infinite;
-        }
-
-        .visual-track {
-            position: absolute;
-            z-index: 4;
-            right: 14px;
-            bottom: 34px;
-            width: 14px;
-            height: 44px;
-            border-radius: 999px;
-            background: rgba(21, 21, 21, 0.9);
-            animation: trackPlayhead 4s ease-in-out infinite;
-        }
-
-        .t-block {
-            position: absolute;
-            height: 6px;
-            border-radius: 1px;
-            z-index: 3;
-            opacity: 0.7;
-        }
-        .t-block::after {
-            content: "";
-            position: absolute;
-            right: -8px;
-            top: -1px;
-            width: 8px;
-            height: 8px;
-            background: inherit;
-            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-        }
-
-        .project-card__body {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-            padding: 24px;
-        }
-
-        .project-type {
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .project-card__body h3 {
-            margin-bottom: 12px;
-            font-size: 1.5rem;
-            font-weight: 800;
-        }
-
-        .project-card__body p:not(.project-type) {
-            margin-bottom: 24px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .text-button {
-            width: fit-content;
-            margin-top: auto;
-            color: var(--ink);
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-        
-        .text-button::after {
-            content: " →";
-            transition: margin-left 0.2s ease;
-        }
-
-        .project-card:hover .text-button::after {
-            margin-left: 4px;
-        }
-
-        /* ─── About Section ─── */
-        .about-section {
-            display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-            gap: 40px;
-            align-items: center;
-            border-top: 1px solid var(--line);
-        }
-
-        .about-copy h2 {
-            margin-bottom: 20px;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            line-height: 1.1;
-            font-weight: 800;
-        }
-
-        .about-copy p {
-            max-width: 720px;
-            font-size: 1.1rem;
-            color: var(--muted);
-        }
-
-        .about-panel {
-            display: grid;
-            gap: 1px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--line);
-        }
-
-        .metric {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 28px;
-            background: rgba(255, 255, 255, 0.68);
-        }
-
-        .metric span {
-            color: var(--muted);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .metric strong {
-            font-size: 2.2rem;
-            line-height: 1;
-            font-weight: 800;
-        }
-
-        /* ─── Skills Section ─── */
-        .skills-section {
-            border-top: 1px solid var(--line);
-        }
-
-        .skill-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill-cloud span {
-            display: inline-flex;
-            min-height: 48px;
-            align-items: center;
-            padding: 0 20px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.62);
-            font-weight: 600;
-            color: var(--ink);
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .skill-cloud span:hover {
-            background: var(--surface);
-            border-color: var(--ink);
-        }
-
-        /* ─── Contact Section ─── */
-        .contact-section {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 32px;
-            align-items: end;
-            border-top: 1px solid var(--line);
-        }
-
-        .contact-copy h2 {
-            font-size: clamp(2.2rem, 4vw, 3rem);
-            margin-bottom: 12px;
-        }
-
-        .contact-copy p {
-            color: var(--muted);
-            font-size: 1.1rem;
-        }
-
-        .site-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 32px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* ─── Animations ─── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 650ms ease, transform 650ms ease;
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes waveNudge {
-            0%, 100% {
-                transform: translateX(0) skewX(-10deg);
-            }
-            50% {
-                transform: translateX(-12px) skewX(-10deg);
-            }
-        }
-
-        @keyframes trackPlayhead {
-            0%, 100% {
-                transform: translateX(0);
-            }
-            50% {
-                transform: translateX(-150px);
-            }
-        }
-
-        /* Contact Modal */
-        .contact-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .contact-modal.is-open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .contact-modal__backdrop {
-            position: absolute;
-            inset: 0;
-            background: rgba(17, 17, 17, 0.42);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            cursor: pointer;
-        }
-
-        .contact-modal__panel {
-            position: relative;
-            width: min(520px, 100%);
-            padding: 40px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--surface);
-            box-shadow: var(--shadow);
-            transform: translateY(16px);
-            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        .contact-modal.is-open .contact-modal__panel {
-            transform: translateY(0);
-        }
-
-        .contact-modal__close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--surface);
-            font-size: 1.5rem;
-            transition: all 0.2s ease;
-        }
-
-        .contact-modal__close:hover {
-            border-color: var(--ink);
-            background: var(--bg);
-        }
-
-        .contact-modal h2 {
-            font-size: 2.2rem;
-            margin-bottom: 16px;
-        }
-
-        .contact-modal p {
-            color: var(--muted);
-            margin-bottom: 24px;
-        }
-
-        .contact-email-display {
-            display: block;
-            padding: 20px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--soft);
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            text-align: center;
-            overflow-wrap: anywhere;
-        }
-
-        @media (max-width: 980px) {
-            .site-header { grid-template-columns: 1fr auto; }
-            .main-nav { display: none; }
-            .about-section, .contact-section { grid-template-columns: 1fr; gap: 32px; }
-            .hero-meta { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 680px) {
-            .site-header { padding: 12px 20px; }
-            .hero-section { padding: 80px 20px 32px; min-height: auto; }
-            .section-block { padding: 64px 20px; }
-            .work-grid { grid-template-columns: 1fr; }
-            .site-footer { flex-direction: column; gap: 12px; text-align: center; }
-        }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>胡志鹏 · AI 产品经理</title>
+<meta name="description" content="胡志鹏的个人网页：AI 产品经理方向，AI 内容生产、创作者增长与海外矩阵号业务经验。" />
+<meta name="theme-color" id="themeColor" content="#e8f1fc" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(29,78,216,.14)}
+section,[id]{scroll-margin-top:112px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+::selection{background:var(--sel)}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+.when,.p-when,.k-v,.big-num .n,.c-v,.no,.p-no,.s-no,.s-head .s-no{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-size:14.5px;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:transform .18s ease}
+.skip:focus{transform:translateY(78px)}
+/* theme switch: suppress transitions so surfaces don't fade at different speeds */
+.no-trans *, .no-trans *::before, .no-trans *::after{transition:none !important}
+
+/* ---------- themes ----------
+   Edge jobs: hairline borders carry structure (dividers, rows);
+   layered shadow-as-border carries elevation (ring + near + ambient).
+   Surfaces never get both a visible border and a ring. */
+:root{
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+/* B · Mercury */
+[data-theme="mercury"]{
+  color-scheme:dark;
+  --bg:#171721;--bg2:#14141d;--surface:#1e1e2a;--surface2:#23232f;--surface3:#282835;
+  --ink:#ededf3;--muted:#b0b0c0;--faint:#9292a6;--line:rgba(237,237,243,.09);--line2:rgba(237,237,243,.17);
+  --glass:rgba(30,30,42,.66);
+  --btn:#5266eb;--btn-ink:#ffffff;--btn-hover:#6376f0;--btn-active:#4658d8;--focus:#93a2ff;--sel:rgba(82,102,235,.45);
+  --accent:#c9cbd8;--dot:#8a9aff;
+  --display:var(--sans);--display-w:500;--display-ls:-.02em;
+  --label-f:var(--sans);--label-ls:.14em;
+  --r:20px;--r-s:14px;--pill:999px;
+  --hero-ink:#f2f2f7;--hero-muted:#c4c6d4;
+  --hero-bg:linear-gradient(180deg,#2b3049 0%,#232738 34%,#1b1e2c 62%,#171721 100%);
+  --grid:rgba(237,237,243,.038);
+  --disc:radial-gradient(circle at 50% 50%,rgba(232,237,255,.98) 0 16%,rgba(205,215,248,.38) 17% 34%,rgba(205,215,248,0) 68%);
+  --ridge1:#2e3348;--ridge2:#232736;--ridge3:#1a1d2a;--ridge-op:1;--fog:rgba(205,213,238,.16);
+  --tile1:var(--surface3);--tile2:var(--surface3);--tile3:var(--surface3);
+  --tile-ink:var(--ink);--tile-muted:var(--muted);
+  --elev:0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.28),0 18px 44px rgba(0,0,0,.24);
+  --elev-glass:inset 0 1px 0 rgba(255,255,255,.10),0 0 0 1px rgba(255,255,255,.11),0 2px 6px rgba(0,0,0,.22),0 18px 44px rgba(0,0,0,.30);
+  --elev-btn:0 0 0 1px rgba(255,255,255,.10) inset,0 1px 2px rgba(0,0,0,.30),0 10px 24px rgba(82,102,235,.28);
+  --num:var(--ink);
+  --chip:rgba(237,237,243,.07);--chip-ink:#cfcfdc;--press:rgba(237,237,243,.14);
+}
+/* A · 清透蓝灰 (default) — editorial layout, restrained blue-grey glass.
+   Shadows tint toward the blue-grey base instead of neutral grey. */
+[data-theme="superhuman"]{
+  color-scheme:light;
+  --bg:#e8f1fc;--bg2:#dbeafe;--surface:rgba(255,255,255,.66);--surface2:#ffffff;--surface3:rgba(255,255,255,.72);
+  --ink:#172554;--muted:#3e4e6e;--faint:#4b5c7d;--line:rgba(23,37,84,.11);--line2:rgba(23,37,84,.20);
+  --glass:rgba(255,255,255,.64);
+  --btn:#1d4ed8;--btn-ink:#ffffff;--btn-hover:#1a45c2;--btn-active:#1e40af;--focus:#1d4ed8;--sel:rgba(20,184,166,.28);
+  --accent:#1d4ed8;--dot:#0d9488;
+  --display:var(--sans);--display-w:300;--display-ls:-.015em;
+  --label-f:var(--sans);--label-ls:.14em;
+  --r:22px;--r-s:14px;--pill:999px;
+  --hero-ink:#172554;--hero-muted:#38486a;
+  --hero-bg:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,0) 46%),linear-gradient(160deg,#f8fcff 0%,#dbeafe 56%,#ccfbf1 112%);
+  --grid:rgba(23,37,84,.045);
+  --disc:radial-gradient(circle at 50% 50%,rgba(20,184,166,.26) 0 15%,rgba(59,130,246,.16) 16% 36%,rgba(59,130,246,0) 68%);
+  --ridge1:rgba(147,197,253,.34);--ridge2:rgba(96,165,250,.20);--ridge3:rgba(20,184,166,.15);--ridge-op:1;--fog:rgba(255,255,255,.62);
+  --tile1:rgba(255,255,255,.62);--tile2:rgba(255,255,255,.62);--tile3:rgba(204,251,241,.50);
+  --tile-ink:var(--ink);--tile-muted:var(--muted);
+  --elev:0 0 0 1px rgba(23,37,84,.07),inset 0 1px 0 rgba(255,255,255,.92),0 1px 2px rgba(30,64,175,.05),0 18px 44px rgba(29,78,216,.09);
+  --elev-glass:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.72),0 1px 2px rgba(30,64,175,.06),0 16px 40px rgba(29,78,216,.11);
+  --elev-btn:0 0 0 1px rgba(255,255,255,.14) inset,0 1px 2px rgba(30,64,175,.18),0 10px 24px rgba(29,78,216,.24);
+  --num:#1d4ed8;
+  --chip:rgba(29,78,216,.07);--chip-ink:#2c3a5c;--press:rgba(29,78,216,.14);
+}
+[data-theme="superhuman"] body{background:radial-gradient(1100px 520px at 82% -80px,rgba(153,246,228,.38),rgba(153,246,228,0) 62%),linear-gradient(168deg,#f8fcff 0%,#e8f1fd 38%,#dbeafe 72%,#dcf5ef 100%)}
+[data-theme="superhuman"] .keystrip,[data-theme="superhuman"] .c-rows{background:rgba(255,255,255,.60)}
+[data-theme="superhuman"] .key+.key{border-left-color:rgba(23,37,84,.10)}
+[data-theme="superhuman"] .c-row+.c-row{border-top-color:rgba(23,37,84,.09)}
+[data-theme="superhuman"] .btn-glass{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.78),0 6px 18px rgba(29,78,216,.08)}
+[data-theme="superhuman"] .pill-btn{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.80)}
+[data-theme="superhuman"] .pill-btn.solid{background:var(--btn);box-shadow:var(--elev-btn)}
+[data-theme="superhuman"] .status-pill{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.82)}
+/* A identifier in the theme switch: blue-grey dot, in every theme */
+.seg button[data-set-theme="superhuman"] .t-dot{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:linear-gradient(135deg,#93c5fd,#14b8a6)}
+/* C · Origin */
+[data-theme="origin"]{
+  color-scheme:dark;
+  --bg:#0f1011;--bg2:#0c0d0e;--surface:#161719;--surface2:#1a1b1d;--surface3:#1f2022;
+  --ink:#f4f4f1;--muted:#b2b2ad;--faint:#94948f;--line:rgba(244,244,241,.10);--line2:rgba(244,244,241,.20);
+  --glass:rgba(18,19,20,.70);
+  --btn:#f4f4f1;--btn-ink:#111213;--btn-hover:#ffffff;--btn-active:#e2e2dc;--focus:#f4f4f1;--sel:rgba(244,244,241,.28);
+  --accent:#d8d8d2;--dot:#f4f4f1;
+  --display:var(--serif);--display-w:300;--display-ls:-.01em;
+  --label-f:var(--mono);--label-ls:.10em;
+  --r:14px;--r-s:10px;--pill:999px;
+  --hero-ink:#f6f6f3;--hero-muted:#b9b9b4;
+  --hero-bg:linear-gradient(180deg,#151617 0%,#0f1011 70%);
+  --grid:rgba(244,244,241,.032);
+  --disc:radial-gradient(circle at 50% 50%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);
+  --ridge1:#161719;--ridge2:#131415;--ridge3:#101112;--ridge-op:0;--fog:rgba(255,255,255,.03);
+  --tile1:linear-gradient(145deg,#173d3a,#102a28 70%);
+  --tile2:linear-gradient(145deg,#4a3418,#2e2010 70%);
+  --tile3:linear-gradient(145deg,#322452,#1f1736 70%);
+  --tile-ink:#f6f3ec;--tile-muted:#cfcabf;
+  --elev:0 0 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.32),0 18px 44px rgba(0,0,0,.28);
+  --elev-glass:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.26),0 18px 44px rgba(0,0,0,.34);
+  --elev-btn:0 1px 2px rgba(0,0,0,.34),0 10px 24px rgba(0,0,0,.30);
+  --num:#f4f4f1;
+  --chip:rgba(244,244,241,.07);--chip-ink:#d2d2cd;--press:rgba(244,244,241,.15);
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:14px;z-index:60;margin:14px auto 0;max-width:1180px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.nav-bar{display:flex;align-items:center;gap:16px;padding:7px 7px 7px 20px;border-radius:var(--pill);
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:var(--elev-glass)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;min-height:44px;border-radius:var(--pill)}
+.brand b{font-size:17px;font-weight:700;letter-spacing:.02em}
+.brand span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{position:relative;text-decoration:none;font-size:14.5px;color:var(--muted);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:var(--pill);transition:color .15s ease,background-color .15s ease}
+.nav-links a::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:0;transform:scale(.5);transition:opacity .15s ease,transform .15s ease}
+.nav-links a.on{color:var(--ink);background:var(--chip)}
+.nav-links a.on::after{opacity:1;transform:scale(1)}
+.nav-links a:active{background:var(--press);color:var(--ink)}
+.theme-box{display:flex;align-items:center;gap:10px;margin-left:4px}
+.theme-name{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);white-space:nowrap;width:108px;text-align:right}
+.seg{display:flex;padding:3px;gap:2px;border-radius:var(--pill);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{position:relative;border:0;background:transparent;color:var(--muted);width:44px;height:44px;border-radius:var(--pill);font-family:var(--mono);font-size:13px;font-weight:500;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);font-weight:700;box-shadow:var(--elev-btn)}
+.seg button:active{transform:scale(.96)}
+.seg button:not([aria-pressed="true"]):active{background:var(--press)}
+.menu-btn{position:relative;display:none;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;flex:none;transition:background-color .15s ease,transform .15s ease}
+.menu-btn svg{position:absolute;left:50%;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);transition:opacity .18s ease,transform .18s ease}
+.menu-btn .i-close{opacity:0;transform:translate(-50%,-50%) rotate(-45deg) scale(.8)}
+.menu-btn[aria-expanded="true"] .i-open{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(.8)}
+.menu-btn[aria-expanded="true"] .i-close{opacity:1;transform:translate(-50%,-50%)}
+.menu-btn:active{transform:scale(.96);background:var(--press)}
+/* dropdown grows out of its trigger (top-right), exits faster than it enters,
+   and never pushes the page around */
+.mobile-menu{position:absolute;left:24px;right:24px;top:calc(100% + 8px);z-index:59;padding:10px;border-radius:24px;background:var(--glass);box-shadow:var(--elev-glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  transform-origin:calc(100% - 30px) -6px;opacity:0;transform:translateY(-6px) scale(.985);visibility:hidden;pointer-events:none;
+  transition:opacity .14s ease,transform .14s ease,visibility 0s linear .14s}
+.mobile-menu.open{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.9,.25,1)}
+.mobile-menu a{display:flex;align-items:center;min-height:50px;padding:0 16px;text-decoration:none;font-size:16px;border-radius:15px;transition:background-color .15s ease}
+.mobile-menu a:active{background:var(--press)}
+.mobile-menu .mm-theme{padding:12px 16px 6px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:6px 0 0;line-height:1.6}
+@media (min-width:981px){.mobile-menu{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 0}
+.hero-panel{position:relative;overflow:hidden;border-radius:32px;background:var(--hero-bg);color:var(--hero-ink);box-shadow:var(--elev)}
+.hero-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+[data-theme="origin"] .hero-panel{border-radius:20px}
+.disc{position:absolute;width:340px;height:340px;right:7%;top:26px;border-radius:50%;background:var(--disc);pointer-events:none}
+.ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:var(--ridge-op);pointer-events:none}
+.ridges .r1{fill:var(--ridge1)} .ridges .r2{fill:var(--ridge2)} .ridges .r3{fill:var(--ridge3)}
+.fogband{position:absolute;left:-5%;right:-5%;height:64px;background:linear-gradient(180deg,transparent,var(--fog),transparent);filter:blur(6px);pointer-events:none}
+.hero-inner{position:relative;padding:72px 56px 0}
+.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--label-f);font-size:12.5px;letter-spacing:var(--label-ls);color:var(--hero-muted);text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--dot);flex:none}
+.status-pill{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:var(--pill);font-size:13px;font-weight:500;color:var(--hero-ink);background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.20)}
+.status-pill i{width:7px;height:7px;border-radius:50%;background:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.22);flex:none}
+h1{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--display-ls);font-size:clamp(54px,8.4vw,104px);line-height:1.06;margin:34px 0 0}
+h1 .role{display:flex;align-items:center;gap:16px;font-size:.40em;font-weight:500;margin-top:20px;color:var(--hero-ink);letter-spacing:.06em}
+h1 .role::before{content:"";width:40px;height:2px;border-radius:2px;background:var(--dot);flex:none}
+[data-theme="origin"] h1{font-size:clamp(58px,9.5vw,122px)}
+.hero-line{max-width:620px;font-size:clamp(17px,2.2vw,19.5px);line-height:1.85;color:var(--hero-muted);margin:28px 0 0;font-weight:300}
+.hero-line strong{color:var(--hero-ink);font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:40px 0 58px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 26px 0 24px;border-radius:var(--pill);text-decoration:none;font-size:15.5px;font-weight:500;border:0;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease,color .15s ease}
+.btn.trail{padding:0 24px 0 26px}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--btn);color:var(--btn-ink);box-shadow:var(--elev-btn)}
+.btn-primary:active{background:var(--btn-active)}
+.btn-glass{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(255,255,255,.24);color:var(--hero-ink)}
+.btn-glass:active{background:rgba(255,255,255,.22)}
+[data-theme="origin"] .btn-glass{background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.20)}
+
+/* key info glass strip — concentric with the panel: 32px panel, 18px inset, 14px strip */
+.keystrip{position:relative;margin:0 18px 18px;border-radius:14px;background:rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:var(--elev-glass);display:grid;grid-template-columns:1.35fr 1fr 1.25fr 1fr}
+[data-theme="origin"] .keystrip{background:rgba(255,255,255,.045);border-radius:8px}
+.key{padding:26px 28px 24px;min-width:0}
+.key+.key{border-left:1px solid rgba(255,255,255,.16)}
+.key .k-v{font-family:var(--display);font-size:27px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+[data-theme="superhuman"] .key .k-v,[data-theme="origin"] .key .k-v{font-weight:400}
+.key .k-v small{font-size:15px;color:var(--hero-muted);font-weight:400}
+.key .k-l{margin-top:7px;font-size:13.5px;line-height:1.6;color:var(--hero-muted)}
+
+/* hero entrance: one group, ~90ms apart, once */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.js .hero-meta{animation:rise .55s cubic-bezier(.2,.8,.25,1) both}
+.js .hero-panel h1{animation:rise .55s cubic-bezier(.2,.8,.25,1) .09s both}
+.js .hero-line{animation:rise .55s cubic-bezier(.2,.8,.25,1) .18s both}
+.js .hero-cta{animation:rise .55s cubic-bezier(.2,.8,.25,1) .27s both}
+.js .keystrip{animation:rise .55s cubic-bezier(.2,.8,.25,1) .36s both}
+/* sections settle in once as they arrive */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- sections ----------
+   Rhythm comes from a hairline, a number and whitespace.
+   Only the featured project and the contact panel are raised surfaces. */
+section{padding:104px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:24px;margin-bottom:44px;border-top:1px solid var(--line2);padding-top:26px}
+.sec-head .no{font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.1em;padding-bottom:13px}
+.sec-head h2{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--display-ls);font-size:clamp(32px,4.6vw,48px);line-height:1.2;margin:0}
+.sec-head .en{margin-left:auto;font-family:var(--label-f);font-size:11.5px;letter-spacing:var(--label-ls);color:var(--faint);text-transform:uppercase;padding-bottom:13px;text-align:right}
+.lede{max-width:680px;color:var(--muted);font-size:17px;margin:-16px 0 8px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px}
+.about-big{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(24px,3.2vw,32px);line-height:1.65;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.about-big em{font-style:normal;color:var(--accent)}
+[data-theme="mercury"] .about-big em{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(237,237,243,.35);text-underline-offset:6px}
+[data-theme="origin"] .about-big em{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(244,244,241,.35);text-underline-offset:7px}
+.about-copy p{color:var(--muted);margin:0 0 18px;font-size:16px}
+.about-copy p strong{color:var(--ink);font-weight:500}
+.principles{margin-top:60px;border-top:1px solid var(--line)}
+.principle{display:grid;grid-template-columns:72px 240px 1fr;gap:24px;align-items:baseline;padding:28px 6px;border-bottom:1px solid var(--line)}
+.principle .p-no{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.principle h3{margin:0;font-size:19px;font-weight:500;font-family:var(--display)}
+.principle p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* experience: editorial rows with a date rail, not cards */
+.jobs{border-bottom:1px solid var(--line)}
+.job{display:grid;grid-template-columns:204px 1fr;gap:48px;padding:48px 6px;border-top:1px solid var(--line)}
+.job-rail{padding-top:8px}
+.job .when{font-family:var(--mono);font-size:13px;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.job .role{color:var(--muted);font-size:14px;margin-top:6px}
+.job h3{margin:0;font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.01em;line-height:1.35}
+[data-theme="superhuman"] .job h3,[data-theme="origin"] .job h3{font-weight:400}
+.job .ctx{margin:16px 0 0;color:var(--muted);max-width:780px}
+.job .ctx strong{color:var(--ink);font-weight:500}
+.job-rows{margin-top:26px;border-top:1px solid var(--line)}
+.jrow{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:19px 2px;border-bottom:1px solid var(--line)}
+.jrow:last-child{border-bottom:0;padding-bottom:2px}
+.jrow .j-t{font-size:14.5px;font-weight:500;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.jrow .j-t i{width:6px;height:6px;border-radius:50%;background:var(--dot);flex:none;margin-top:9px}
+.jrow p{margin:0;color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-size:13px;color:var(--chip-ink);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--pill);padding:5px 14px;line-height:1.5}
+
+/* project: the one raised surface in the middle of the page */
+.project-panel{background:var(--surface);border-radius:28px;overflow:hidden;box-shadow:var(--elev)}
+[data-theme="origin"] .project-panel{border-radius:18px}
+.proj-head{padding:52px 52px 8px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.proj-head .p-tag{font-family:var(--label-f);font-size:12px;letter-spacing:var(--label-ls);color:var(--faint);text-transform:uppercase}
+.proj-head h3{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(28px,4vw,42px);line-height:1.35;margin:16px 0 0;letter-spacing:-.01em}
+.proj-head .p-when{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:14px}
+.proj-head .p-desc{color:var(--muted);margin:22px 0 0;max-width:640px;font-size:16px}
+.proj-head .p-desc strong{color:var(--ink);font-weight:500}
+.big-num{text-align:right;flex:none}
+.big-num .n{font-family:var(--display);font-size:clamp(64px,8vw,96px);font-weight:300;line-height:1;color:var(--num);letter-spacing:-.03em}
+.big-num .n small{font-size:.42em}
+.big-num .n-l{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.6}
+
+/* flow tabs */
+.flow{padding:44px 52px 8px}
+.flow-title{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.flow-title h4{margin:0;font-size:16px;font-weight:500}
+.flow-title span{font-size:13.5px;color:var(--faint)}
+.flow-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{position:relative;text-align:left;border:0;background:var(--surface3);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);border-radius:16px;padding:18px 18px 16px;min-height:108px;transition:background-color .15s ease,box-shadow .15s ease,transform .15s ease,color .15s ease}
+.step .s-no{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+.step .s-t{display:block;font-size:16.5px;font-weight:500;margin-top:10px;line-height:1.45}
+.step .s-arrow{position:absolute;right:15px;top:16px;width:16px;height:16px;color:var(--faint);transition:opacity .15s ease}
+.step .s-check{position:absolute;right:13px;top:14px;width:20px;height:20px;opacity:0;transform:scale(.7);transition:opacity .15s ease,transform .15s ease}
+.step::after{content:"";position:absolute;left:18px;right:18px;bottom:12px;height:2px;border-radius:2px;background:currentColor;opacity:0;transform:scaleX(.4);transform-origin:left;transition:opacity .18s ease,transform .18s ease}
+.step[aria-selected="true"]{background:var(--btn);color:var(--btn-ink);box-shadow:var(--elev-btn)}
+.step[aria-selected="true"] .s-no{color:inherit;opacity:.7}
+.step[aria-selected="true"] .s-arrow{opacity:0}
+.step[aria-selected="true"] .s-check{opacity:1;transform:scale(1)}
+.step[aria-selected="true"]::after{opacity:.55;transform:scaleX(1)}
+.step:active{transform:scale(.985)}
+.flow-detail{margin-top:8px;border-radius:16px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);padding:26px 28px;display:grid;grid-template-columns:200px 1fr;gap:28px;min-height:138px;align-content:start}
+.flow-detail h5{margin:0;font-size:17px;font-weight:500;font-family:var(--display)}
+.flow-detail p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* dual dimension tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:32px 52px 52px}
+.tile{border-radius:16px;padding:30px 30px 28px;background:var(--surface3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tile.t1{background:var(--tile1)} .tile.t2{background:var(--tile2)} .tile.t3{background:var(--tile3)}
+[data-theme="origin"] .tile{color:var(--tile-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tile .t-l{font-family:var(--label-f);font-size:11.5px;letter-spacing:var(--label-ls);text-transform:uppercase;opacity:.68}
+.tile h4{margin:14px 0 0;font-family:var(--display);font-size:21px;font-weight:500;line-height:1.45}
+[data-theme="superhuman"] .tile h4,[data-theme="origin"] .tile h4{font-weight:400}
+.tile ul{list-style:none;margin:18px 0 0;padding:0}
+.tile li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+[data-theme="origin"] .tile li{color:var(--tile-muted);border-top-color:rgba(255,255,255,.14)}
+.tile li b{color:inherit;font-weight:500}
+[data-theme="origin"] .tile li b{color:var(--tile-ink)}
+.tile p{color:var(--muted);font-size:15px;margin:16px 0 0}
+[data-theme="origin"] .tile p{color:var(--tile-muted)}
+
+/* skills: a ruled index, not six identical cards */
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.skill{border-top:1px solid var(--line);padding:30px 6px 36px}
+.skill .s-head{display:flex;align-items:baseline;gap:14px}
+.skill .s-no{font-family:var(--mono);font-size:12px;color:var(--dot);letter-spacing:.06em}
+.skill h3{margin:0;font-family:var(--display);font-size:20px;font-weight:500}
+[data-theme="superhuman"] .skill h3,[data-theme="origin"] .skill h3{font-weight:400}
+.skill p{color:var(--muted);font-size:15.5px;margin:14px 0 0}
+.skill .tags{margin-top:20px}
+
+/* education */
+.edu{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.edu-main{display:grid;grid-template-columns:1fr auto;gap:32px;padding:44px 6px 36px;align-items:start}
+.edu h3{margin:0;font-family:var(--display);font-size:clamp(24px,3.4vw,32px);font-weight:500;letter-spacing:-.01em}
+[data-theme="superhuman"] .edu h3,[data-theme="origin"] .edu h3{font-weight:400}
+.edu .major{color:var(--muted);margin-top:8px;font-size:16px}
+.edu .when{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;padding-top:10px}
+.edu .courses{margin-top:28px}
+.edu .c-l{font-size:13px;color:var(--faint);letter-spacing:.08em;margin-bottom:12px}
+.award{display:flex;align-items:center;gap:18px;padding:24px 28px;margin:0 0 36px;border-radius:16px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
+.award svg{width:26px;height:26px;flex:none;color:var(--accent)}
+.award .a-t{font-size:17px;font-weight:500}
+.award .a-d{color:var(--muted);font-size:14px}
+
+/* contact */
+.contact{padding-bottom:40px}
+.contact-panel{position:relative;overflow:hidden;border-radius:32px;background:var(--hero-bg);color:var(--hero-ink);padding:72px 56px 56px;box-shadow:var(--elev)}
+.contact-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 66%);mask-image:linear-gradient(180deg,#000 0%,transparent 66%)}
+[data-theme="origin"] .contact-panel{border-radius:20px}
+.contact-panel h2{position:relative;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(34px,5.4vw,58px);line-height:1.3;margin:0;max-width:760px;letter-spacing:-.01em}
+.contact-panel .c-sub{position:relative;color:var(--hero-muted);margin:22px 0 0;max-width:560px;font-size:16.5px;font-weight:300}
+.c-rows{position:relative;margin-top:48px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--elev-glass)}
+[data-theme="origin"] .c-rows{background:rgba(255,255,255,.045);border-radius:12px}
+.c-row{display:flex;align-items:center;gap:20px;padding:10px 12px 10px 28px;min-height:78px}
+.c-row+.c-row{border-top:1px solid rgba(255,255,255,.15)}
+.c-row .c-l{font-family:var(--label-f);font-size:11.5px;letter-spacing:var(--label-ls);text-transform:uppercase;color:var(--hero-muted);width:92px;flex:none}
+.c-row .c-v{font-size:clamp(16px,2.4vw,20px);font-weight:500;overflow-wrap:anywhere;line-height:1.5;user-select:text;min-width:0}
+.c-row .c-act{margin-left:auto;display:flex;gap:8px;flex:none}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;border-radius:var(--pill);font-size:14.5px;font-weight:500;text-decoration:none;border:0;background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.26);color:var(--hero-ink);transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease,color .15s ease}
+.pill-btn svg{width:16px;height:16px;flex:none}
+.pill-btn.trail{padding:0 18px 0 20px}
+.pill-btn:active{transform:scale(.96);background:rgba(255,255,255,.22)}
+.pill-btn.solid{background:var(--btn);color:var(--btn-ink);box-shadow:var(--elev-btn)}
+.pill-btn.solid:active{background:var(--btn-active)}
+/* copy feedback swaps inside a fixed slot, so neighbours never move */
+#copyMail{width:132px;padding:0 12px}
+#copyMail .i-slot{position:relative;width:16px;height:16px;flex:none}
+#copyMail .i-slot svg{position:absolute;inset:0;width:16px;height:16px;transition:opacity .18s ease,transform .18s ease}
+#copyMail .i-check{opacity:0;transform:scale(.7)}
+#copyMail.done .i-copy{opacity:0;transform:scale(.7)}
+#copyMail.done .i-check{opacity:1;transform:scale(1)}
+#copyMail.done{color:var(--hero-ink)}
+footer{padding:36px 0 56px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;color:var(--faint);font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
+.foot .sp{margin-left:auto}
+.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 6px;border-radius:10px;transition:color .15s ease}
+.foot a svg{width:14px;height:14px}
+.foot a:active{color:var(--ink)}
+
+/* hover only where hover is real — taps don't leave sticky states */
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover{color:var(--ink);background:var(--chip)}
+  .seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+  .menu-btn:hover{background:var(--press)}
+  .mobile-menu a:hover{background:var(--chip)}
+  .btn-primary:hover{background:var(--btn-hover);transform:translateY(-1px)}
+  .btn-glass:hover{background:rgba(255,255,255,.20);transform:translateY(-1px)}
+  [data-theme="superhuman"] .btn-glass:hover{background:rgba(255,255,255,.84)}
+  .btn:active{transform:scale(.96)}
+  .step:not([aria-selected="true"]):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),0 8px 20px rgba(23,37,84,.08)}
+  .step:active{transform:scale(.985)}
+  .pill-btn:hover{background:rgba(255,255,255,.20)}
+  [data-theme="superhuman"] .pill-btn:hover{background:rgba(255,255,255,.88)}
+  .pill-btn.solid:hover,[data-theme="superhuman"] .pill-btn.solid:hover{background:var(--btn-hover)}
+  .pill-btn:active{transform:scale(.96)}
+  .foot a:hover{color:var(--ink)}
+}
+
+@media (max-width:980px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .theme-name{display:none}
+  .theme-box{margin-left:auto}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .job{grid-template-columns:1fr;gap:14px;padding:42px 6px}
+  .job-rail{display:flex;align-items:baseline;gap:16px;padding-top:0;flex-wrap:wrap}
+  .job .role{margin-top:0}
+  .tiles{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .flow-steps{grid-template-columns:repeat(2,1fr)}
+  .step:last-child{grid-column:span 2}
+  .flow-detail{min-height:172px}
+  .proj-head{grid-template-columns:1fr}
+  .big-num{text-align:left}
+  .keystrip{grid-template-columns:1fr 1fr}
+  .key:nth-child(3){border-left:0}
+  .key:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+  [data-theme="superhuman"] .key:nth-child(n+3){border-top-color:rgba(23,37,84,.10)}
+}
+@media (max-width:640px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nav{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));top:10px;margin-top:10px}
+  .nav-bar{padding:6px 6px 6px 16px;gap:10px}
+  .brand span{display:none}
+  .mobile-menu{left:12px;right:12px}
+  section{padding-top:76px}
+  section,[id]{scroll-margin-top:96px}
+  .hero{padding-top:14px}
+  .hero-panel{border-radius:26px}
+  .hero-inner{padding:44px 24px 0}
+  .disc{width:190px;height:190px;right:-30px;top:6px}
+  h1{margin-top:26px}
+  h1 .role{gap:12px;margin-top:16px}
+  h1 .role::before{width:28px}
+  .hero-cta{margin:34px 0 42px}
+  .btn{padding:0 22px 0 20px;min-height:50px}
+  .btn.trail{padding:0 20px 0 22px}
+  .keystrip{margin:0 10px 10px;border-radius:16px}
+  [data-theme="origin"] .keystrip{border-radius:8px}
+  .key{padding:18px 18px 16px}
+  .key .k-v{font-size:21px}
+  .sec-head{margin-bottom:32px;padding-top:22px}
+  .sec-head .en{display:none}
+  .principle{grid-template-columns:44px 1fr;gap:8px 14px;padding:24px 2px}
+  .principle p{grid-column:2}
+  .job{padding:38px 2px}
+  .jrow{grid-template-columns:1fr;gap:8px;padding:18px 2px}
+  .project-panel{border-radius:22px}
+  .proj-head{padding:36px 24px 4px}
+  .flow{padding:34px 24px 4px}
+  .tiles{padding:24px 24px 32px}
+  .flow-detail{grid-template-columns:1fr;gap:10px;padding:22px;min-height:266px}
+  .step{min-height:96px;padding:15px 15px 13px}
+  .skill{padding:26px 2px 30px}
+  .edu-main{grid-template-columns:1fr;padding:34px 2px 28px;gap:10px}
+  .edu .when{padding-top:0;order:-1}
+  .award{padding:20px 22px;margin-bottom:30px}
+  .contact-panel{padding:48px 24px 28px;border-radius:26px}
+  .c-rows{margin-top:36px}
+  .c-row{flex-wrap:wrap;padding:16px;gap:6px 14px;min-height:0}
+  .c-row .c-l{width:100%}
+  .c-row .c-act{margin-left:0;width:100%;margin-top:10px}
+  .pill-btn{flex:1}
+  #copyMail{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .reveal{opacity:1;transform:none}
+  .btn:active,.pill-btn:active,.seg button:active,.menu-btn:active,.step:active{transform:none}
+  .mobile-menu{transform:none}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">跳到主要内容</a>
 
-    <div class="site-shell">
-        <header class="site-header">
-            <a class="brand-mark" href="#top" aria-label="Back to top">
-                <span class="brand-mark__dot"></span>
-                <span>LUO YI</span>
-            </a>
-            <nav class="main-nav" aria-label="Primary">
-                <a href="#work">作品</a>
-                <a href="#about">关于</a>
-                <a href="#skills">技能</a>
-                <a href="#contact">联系</a>
-            </nav>
-            <div class="header-actions">
-                <a class="icon-link" href="https://github.com/luoyi778778" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-        </header>
-
-        <main id="top">
-            <section class="hero-section" aria-labelledby="hero-title">
-                <canvas id="motionCanvas" aria-hidden="true"></canvas>
-                <div class="hero-content reveal">
-                    <p class="eyebrow">嵌入式工程师</p>
-                    <h1 id="hero-title">你好，我是落以</h1>
-                    <p class="hero-copy">
-                        专注 STM32 + FreeRTOS 嵌入式开发，关注多任务调度、外设驱动、通信协议与 IoT 云端数据链路。
-                    </p>
-                    <div class="hero-actions">
-                        <a class="button button--primary" href="#work">查看精选作品</a>
-                        <a class="button button--ghost" href="#contact">联系合作</a>
-                    </div>
-                </div>
-                <div class="hero-meta reveal" aria-label="Highlights">
-                    <div>
-                        <span>核心技术</span>
-                        <strong>STM32 / FreeRTOS / IoT</strong>
-                    </div>
-                    <div>
-                        <span>关注方向</span>
-                        <strong>底层外设驱动与云端数据链路</strong>
-                    </div>
-                </div>
-            </section>
-
-            <section class="work-section section-block" id="work" aria-labelledby="work-title">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Selected Work</p>
-                    <h2 id="work-title">作品项目</h2>
-                    <p>涵盖 IoT 硬件设计、跨端移动应用与 AI 辅助开发的实践项目。</p>
-                </div>
-
-                <div class="work-grid">
-                    <a href="https://github.com/luoyi778778/P_01_GPS_FreeRTOS_send" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-                        <div class="work-visual work-visual--sky">
-                            <div class="visual-content">
-                                <span class="visual-label">01</span>
-                                <h4 class="visual-title">GPS定位</h4>
-                                <span class="visual-subtitle">IOT HARDWARE</span>
-                                <p class="visual-desc">10秒级高频位置采集，多链路稳定通讯。</p>
-                            </div>
-                            <div class="t-block" style="width: 50px; background: rgba(21,21,21,0.5); top: 50px; left: 160px;"></div>
-                            <div class="t-block" style="width: 70px; background: var(--coral); top: 70px; left: 140px;"></div>
-                            <div class="t-block" style="width: 40px; background: var(--mint); top: 90px; left: 200px;"></div>
-                            <span class="visual-wave"></span>
-                            <span class="visual-track"></span>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-type">IoT 硬件开发</p>
-                            <h3>GPS 宠物定位器</h3>
-                            <p>基于 STM32F103 + FreeRTOS，实现 10秒级高频位置采集。支持 NB-IoT 主链路上报与 LoRa 备用通信。</p>
-                            <span class="text-button">查看源码</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/luoyi778778/Daily" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-                        <div class="work-visual work-visual--mint">
-                            <div class="visual-content">
-                                <span class="visual-label">02</span>
-                                <h4 class="visual-title">Daily打卡</h4>
-                                <span class="visual-subtitle">CROSS-PLATFORM APP</span>
-                                <p class="visual-desc">多端响应式框架，离线容错与日程提醒。</p>
-                            </div>
-                            <div class="t-block" style="width: 45px; background: rgba(21,21,21,0.5); top: 45px; left: 150px;"></div>
-                            <div class="t-block" style="width: 80px; background: var(--sky); top: 65px; left: 180px;"></div>
-                            <div class="t-block" style="width: 55px; background: var(--yellow); top: 85px; left: 160px;"></div>
-                            <span class="visual-wave"></span>
-                            <span class="visual-track"></span>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-type">跨端移动应用</p>
-                            <h3>Daily 学习打卡</h3>
-                            <p>基于 uni-app + Vue 3 的多端打卡应用。支持日历复盘、日程提醒与离线容错，按星期自动切换视觉主题。</p>
-                            <span class="text-button">查看源码</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/luoyi778778/luoyi778778.github.io" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-                        <div class="work-visual work-visual--yellow">
-                            <div class="visual-content">
-                                <span class="visual-label">03</span>
-                                <h4 class="visual-title">个人主页</h4>
-                                <span class="visual-subtitle">WEB DEVELOPMENT</span>
-                                <p class="visual-desc">融合现代排版审美与AI辅助的高效开发模式。</p>
-                            </div>
-                            <div class="t-block" style="width: 60px; background: var(--mint); top: 55px; left: 170px;"></div>
-                            <div class="t-block" style="width: 50px; background: var(--sky); top: 75px; left: 140px;"></div>
-                            <div class="t-block" style="width: 40px; background: var(--coral); top: 95px; left: 210px;"></div>
-                            <span class="visual-wave"></span>
-                            <span class="visual-track"></span>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-type">AI 辅助开发</p>
-                            <h3>个人主页网站</h3>
-                            <p>融合 AI 工具迭代构建的响应式个人主页，展现前端工程化能力与现代化的视觉排版审美。</p>
-                            <span class="text-button">查看源码</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/luoyi778778/Book-search-agent" target="_blank" rel="noopener noreferrer" class="project-card reveal">
-                        <div class="work-visual work-visual--coral">
-                            <div class="visual-content">
-                                <span class="visual-label">04</span>
-                                <h4 class="visual-title">图书搜索助手</h4>
-                                <span class="visual-subtitle">AI AGENT</span>
-                                <p class="visual-desc">基于大语言模型的智能图书搜索与推荐。</p>
-                            </div>
-                            <div class="t-block" style="width: 50px; background: var(--sky); top: 60px; left: 155px;"></div>
-                            <div class="t-block" style="width: 70px; background: var(--mint); top: 80px; left: 175px;"></div>
-                            <div class="t-block" style="width: 40px; background: var(--yellow); top: 100px; left: 145px;"></div>
-                            <span class="visual-wave"></span>
-                            <span class="visual-track"></span>
-                        </div>
-                        <div class="project-card__body">
-                            <p class="project-type">AI 智能体开发</p>
-                            <h3>图书搜索 Agent</h3>
-                            <p>基于大语言模型构建的智能图书搜索与推荐助手，支持自然语言检索和个性化推荐。</p>
-                            <span class="text-button">查看源码</span>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <section class="about-section section-block" id="about" aria-labelledby="about-title">
-                <div class="about-copy reveal">
-                    <p class="eyebrow">About Me</p>
-                    <h2 id="about-title">专注底层逻辑，连接硬件与云端。</h2>
-                    <p>
-                        具备从底层外设驱动、任务调度、数据解析到无线通信与云端上报的完整项目实践经验。熟悉 STM32 平台与 FreeRTOS 实时操作系统，能独立完成软硬件交互与多端链路打通。
-                    </p>
-                </div>
-                <div class="about-panel reveal">
-                    <div class="metric">
-                        <span>技术栈核心</span>
-                        <strong>C/C++</strong>
-                    </div>
-                    <div class="metric">
-                        <span>操作系统</span>
-                        <strong>FreeRTOS</strong>
-                    </div>
-                    <div class="metric">
-                        <span>硬件平台</span>
-                        <strong>STM32</strong>
-                    </div>
-                </div>
-            </section>
-
-            <section class="skills-section section-block" id="skills" aria-labelledby="skills-title">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Toolkit</p>
-                    <h2 id="skills-title">技能与技术栈</h2>
-                </div>
-                <div class="skill-cloud reveal">
-                    <span>STM32</span>
-                    <span>FreeRTOS</span>
-                    <span>C / C++</span>
-                    <span>ESP32</span>
-                    <span>PCB 设计</span>
-                    <span>LoRa / NB-IoT</span>
-                    <span>uni-app</span>
-                    <span>Vue 3</span>
-                    <span>AI 辅助开发</span>
-                </div>
-            </section>
-
-            <section class="contact-section section-block" id="contact" aria-labelledby="contact-title">
-                <div class="contact-copy reveal">
-                    <p class="eyebrow">Contact</p>
-                    <h2 id="contact-title">期待技术交流与合作。</h2>
-                    <p>欢迎通过 GitHub 或邮件联系，探讨嵌入式开发与 IoT 创新实践。</p>
-                </div>
-                <div class="contact-actions reveal">
-                    <button class="button button--primary" type="button" id="openEmailModal">获取邮箱地址</button>
-                    <a class="button button--ghost" href="https://github.com/luoyi778778" target="_blank" rel="noopener noreferrer">访问 GitHub</a>
-                </div>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <span>&copy; 2026 落以 · 嵌入式工程师</span>
-            <span>持续精进，热爱创造。</span>
-        </footer>
+<header class="nav">
+  <div class="nav-bar">
+    <a class="brand" href="#top"><b>胡志鹏</b><span>AI 产品经理</span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#about">关于</a><a href="#experience">经历</a><a href="#project">项目</a><a href="#skills">技能</a><a href="#education">教育</a><a href="#contact">联系</a>
+    </nav>
+    <div class="theme-box">
+      <span class="theme-name" id="themeName" aria-hidden="true">A · 清透蓝灰</span>
+      <div class="seg" role="group" aria-label="切换页面风格">
+        <button type="button" data-set-theme="superhuman" aria-pressed="true" title="A · 清透蓝灰：白到浅蓝，磨砂玻璃横栏" aria-label="风格 A，清透蓝灰">A<span class="t-dot" aria-hidden="true"></span></button>
+        <button type="button" data-set-theme="mercury" aria-pressed="false" title="B · Mercury：近黑石墨与钴蓝" aria-label="风格 B，Mercury 近黑石墨">B</button>
+        <button type="button" data-set-theme="origin" aria-pressed="false" title="C · Origin：夜间画廊与轻衬线" aria-label="风格 C，Origin 夜间画廊">C</button>
+      </div>
     </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="手机导航" inert>
+    <a href="#about">关于</a><a href="#experience">工作经历</a><a href="#project">重点项目</a><a href="#skills">专业技能</a><a href="#education">教育</a><a href="#contact">联系</a>
+    <p class="mm-theme">右上角 A / B / C 可以切换整页风格：A 清透蓝灰 · B Mercury 近黑石墨 · C Origin 夜间画廊。</p>
+  </nav>
+</header>
 
-    <!-- Contact Modal -->
-    <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-label="联系邮箱">
-        <div class="contact-modal__backdrop" id="contactBackdrop"></div>
-        <div class="contact-modal__panel">
-            <button class="contact-modal__close" id="contactClose" aria-label="关闭">&times;</button>
-            <h2>联系邮箱</h2>
-            <p>如需进一步交流，请通过以下邮箱联系我。</p>
-            <div class="contact-email-display" id="contactEmailDisplay"></div>
-            <button class="button button--primary" style="width: 100%;" id="contactCopy">复制邮箱地址</button>
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- hero -->
+  <div class="hero" id="top">
+    <div class="hero-panel">
+      <div class="disc" aria-hidden="true"></div>
+      <svg class="ridges" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+        <path class="r1" d="M0 224 C120 168 190 150 290 188 C380 222 430 128 540 142 C640 155 690 214 800 196 C900 180 950 128 1060 150 C1130 164 1170 190 1200 200 L1200 360 L0 360 Z"/>
+        <path class="r2" d="M0 282 C140 228 240 214 350 252 C450 286 510 202 630 214 C740 226 790 282 900 262 C1000 244 1050 206 1200 238 L1200 360 L0 360 Z"/>
+        <path class="r3" d="M0 330 C180 292 300 284 450 312 C580 336 680 282 830 300 C960 316 1040 292 1200 316 L1200 360 L0 360 Z"/>
+      </svg>
+      <div class="fogband" style="bottom:26%" aria-hidden="true"></div>
+      <div class="fogband" style="bottom:12%" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-meta">
+          <p class="eyebrow"><i aria-hidden="true"></i>AI 内容生产 · 创作者增长 · 海外矩阵号</p>
+          <span class="status-pill"><i aria-hidden="true"></i>正在寻找 AI 产品经理机会</span>
         </div>
+        <h1>胡志鹏<span class="role">AI 产品经理</span></h1>
+        <p class="hero-line">把模糊的业务目标拆成<strong>可执行的产品流程与 SOP</strong>，再用数据验证和跨团队协作，推动 AI 产品从 0 到 1 真正跑到业务线上。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:1803336420@qq.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            发邮件给我</a>
+          <a class="btn btn-glass trail" href="https://github.com/luoyi778778" target="_blank" rel="noopener">GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+      <div class="keystrip">
+        <div class="key"><div class="k-v">2027 届 <small>本科在读</small></div><div class="k-l">河南牧业经济学院 · 物联网工程（计算机类）</div></div>
+        <div class="key"><div class="k-v">两段实习</div><div class="k-l">AI 产品实习生，覆盖内容生产与矩阵号出海</div></div>
+        <div class="key"><div class="k-v">省级二等奖</div><div class="k-l">中国大学生计算机设计大赛</div></div>
+        <div class="key"><div class="k-v">约 70%</div><div class="k-l">创作者增长项目单条线索处理成本降低</div></div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ─── Email Obfuscation ───
-        const encodedEmail = [120, 113, 121, 122, 122, 122, 127, 125, 123, 121, 9, 56, 56, 103, 42, 38, 36];
-        const emailKey = 73;
-        const contactEmail = encodedEmail.map(code => String.fromCharCode(code ^ emailKey)).join('');
-        
-        // Modal Logic
-        const modal = document.getElementById('contactModal');
-        const btnOpen = document.getElementById('openEmailModal');
-        const btnClose = document.getElementById('contactClose');
-        const backdrop = document.getElementById('contactBackdrop');
-        const emailDisplay = document.getElementById('contactEmailDisplay');
-        const btnCopy = document.getElementById('contactCopy');
+  <!-- about -->
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no" aria-hidden="true">01</span><h2>关于我</h2><span class="en" aria-hidden="true">About</span></div>
+    <div class="about-grid">
+      <p class="about-big">我擅长的事，是把一句「想把量做起来」，拆成团队明天就能照着跑的<em>流程、标准和指标</em>。</p>
+      <div class="about-copy">
+        <p>我是物联网工程本科在读的学生，过去一年在 <strong>AI 内容生产、创作者增长和海外矩阵号</strong> 三个场景里做 AI 产品实习，有把项目从 0 到 1 落地的实操经验。</p>
+        <p>日常工作里，我用 <strong>Claude、Codex 等 AI Agent</strong> 配合飞书多维表格和 SQL 提升效率：梳理需求、批量校验、异常归类、复盘沉淀。加上嵌入式 / IoT 和 Python 的底子，我能和研发、算法同学把技术边界与实现成本聊清楚，而不是只提需求。</p>
+        <p>我期望在 <strong>AI 产品经理</strong> 方向持续深耕——把 AI 能力落到具体的业务指标上，并且能被团队稳定复制。</p>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle"><span class="p-no" aria-hidden="true">/ 01</span><h3>先拆目标</h3><p>把模糊的业务目标拆到阶段和优先级，明确每一步要达成什么、谁来接、怎么验收。</p></div>
+      <div class="principle"><span class="p-no" aria-hidden="true">/ 02</span><h3>把经验量化</h3><p>「内容质量」「选谁合作」这类主观判断，沉淀成 AI 和团队都能执行的量化标准。</p></div>
+      <div class="principle"><span class="p-no" aria-hidden="true">/ 03</span><h3>闭环再沉淀</h3><p>用数据验证效果，跑通发现问题到复核确认的闭环，最后写成可复用的 SOP。</p></div>
+    </div>
+  </section>
 
-        const openModal = () => {
-            emailDisplay.textContent = contactEmail;
-            modal.classList.add('is-open');
-            document.body.classList.add('is-dialog-open');
-        };
+  <!-- experience -->
+  <section id="experience" class="reveal">
+    <div class="sec-head"><span class="no" aria-hidden="true">02</span><h2>工作经历</h2><span class="en" aria-hidden="true">Experience</span></div>
+    <p class="lede">两段 AI 产品实习，业务从阿里 ICBU 海外矩阵号，做到 Dreamina 追热和淘宝、Wanderboat 矩阵号出海。共同点都是同一件事：让规模化内容生产有标准、可校验、能复盘。</p>
+    <div class="jobs">
+      <article class="job">
+        <div class="job-rail"><div class="when">2026/06 — 2026/10</div><div class="role">AI 产品实习生</div></div>
+        <div class="job-main">
+          <h3>UniSong Creator Studio</h3>
+          <p class="ctx">参与 <strong>Dreamina 追热业务</strong>，以及 <strong>淘宝、Wanderboat 矩阵号出海项目</strong>，从产品视角保障海外矩阵号规模化运营中的内容产出质量与一致性。</p>
+          <div class="job-rows">
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>产品流程与验收标准</span><p>梳理素材、标题、发布信息到结果的完整产品链路，把抽象的「内容质量」拆解为可量化的验收标准，并与内容、运营同学对齐口径。</p></div>
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>缺陷闭环落地</span><p>推动缺陷提交 → 定位 → 修复 → 回归确认的闭环真正跑起来，提升内容产出的准确性与覆盖度。</p></div>
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>效率与 SOP 沉淀</span><p>借助 AI 工具批量处理量化校验，整理检查要点和预期 / 实际结果比对，把重复流程沉淀为可复用 SOP，支撑多任务并行。</p></div>
+          </div>
+          <div class="tags"><span class="tag">Dreamina 追热</span><span class="tag">矩阵号出海</span><span class="tag">验收标准</span><span class="tag">缺陷闭环</span><span class="tag">SOP</span></div>
+        </div>
+      </article>
 
-        const closeModal = () => {
-            modal.classList.remove('is-open');
-            document.body.classList.remove('is-dialog-open');
-            btnCopy.textContent = '复制邮箱地址';
-        };
+      <article class="job">
+        <div class="job-rail"><div class="when">2026/03 — 2026/06</div><div class="role">AI 产品实习生</div></div>
+        <div class="job-main">
+          <h3>乐其</h3>
+          <p class="ctx">参与 <strong>阿里 ICBU 海外矩阵号业务</strong>，理解内容规模化生产的业务目标与流程，从产品视角把控内容生产环节的质量。</p>
+          <div class="job-rows">
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>业务梳理与异常发现</span><p>把控内容生产中的字段、标题与画面一致性，及时发现并记录异常问题。</p></div>
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>项目机制搭建</span><p>参与搭建批量内容任务的「检查项 / 预期结果 / 实际结果 / 判定」工作矩阵，按任务要求 — 执行结果 — 异常反馈 — 复核确认推进，形成可复用的核对与协作机制。</p></div>
+            <div class="jrow"><span class="j-t"><i aria-hidden="true"></i>复盘与提效</span><p>用 AI 整理检查要点、问题描述与复盘记录，提升重复校验、问题归类和文档沉淀的效率，为团队留下运营与协作标准。</p></div>
+          </div>
+          <div class="tags"><span class="tag">阿里 ICBU</span><span class="tag">海外矩阵号</span><span class="tag">工作矩阵</span><span class="tag">异常归类</span><span class="tag">复盘</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-        btnOpen.addEventListener('click', openModal);
-        btnClose.addEventListener('click', closeModal);
-        backdrop.addEventListener('click', closeModal);
+  <!-- project -->
+  <section id="project" class="reveal">
+    <div class="sec-head"><span class="no" aria-hidden="true">03</span><h2>重点项目</h2><span class="en" aria-hidden="true">Selected Project</span></div>
+    <div class="project-panel">
+      <div class="proj-head">
+        <div>
+          <div class="p-tag">UniSong 实习期间项目 · AI 落地方向</div>
+          <h3>爆款 AI 视频溯源<br />与创作者增长项目</h3>
+          <div class="p-when">2026/03 — 至今</div>
+          <p class="p-desc">国内 AI 视频工具在冷启动期缺种子创作者，增长线索靠人工低效搜寻。这个项目把「用 AI 解决增长获客」拆成一条能落地的链路：<strong>用自动化替代人工海选</strong>，明确线索采集、筛选、触达、转化的阶段目标与优先级，让 AI 从技术概念落到具体的业务指标上。</p>
+        </div>
+        <div class="big-num"><div class="n">70<small>%</small></div><div class="n-l">单条线索处理成本<br />降低约 70%</div></div>
+      </div>
 
-        btnCopy.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(contactEmail);
-                btnCopy.textContent = '已复制！';
-            } catch (err) {
-                // Fallback
-                const textArea = document.createElement('textarea');
-                textArea.value = contactEmail;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                textArea.remove();
-                btnCopy.textContent = '已复制！';
-            }
-            setTimeout(() => {
-                if(modal.classList.contains('is-open')) btnCopy.textContent = '复制邮箱地址';
-            }, 2000);
-        });
+      <div class="flow">
+        <div class="flow-title"><h4 id="flowLabel">增长闭环</h4><span>点任意一步，看这一环具体怎么做</span></div>
+        <div class="flow-steps" id="flowSteps" role="tablist" aria-labelledby="flowLabel"></div>
+        <div class="flow-detail" id="flowPanel" role="tabpanel" tabindex="0"><h5 id="flowTitle"></h5><p id="flowText"></p></div>
+      </div>
 
-        // ─── Scroll Reveal ───
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px'
-        });
+      <div class="tiles">
+        <div class="tile t1">
+          <div class="t-l">评估体系 · 内容侧</div>
+          <h4>这条内容值不值得追</h4>
+          <ul>
+            <li><b>播放量</b><span>基础盘</span></li>
+            <li><b>互动增速</b><span>热度趋势</span></li>
+            <li><b>视觉冲击力</b><span>爆款潜质</span></li>
+          </ul>
+        </div>
+        <div class="tile t2">
+          <div class="t-l">评估体系 · 创作者侧</div>
+          <h4>这个人值不值得合作</h4>
+          <ul>
+            <li><b>账号垂直度</b><span>方向匹配</span></li>
+            <li><b>更新频率</b><span>持续产出</span></li>
+            <li><b>跨平台可触达性</b><span>能联系上</span></li>
+          </ul>
+        </div>
+        <div class="tile t3">
+          <div class="t-l">落地成果</div>
+          <h4>从经验，变成手册</h4>
+          <p>评估规则、审核标准和触达话术沉淀为可复用的 AI 增长 SOP 与运营手册，AI 能力能在团队内稳定复制，增长运营真正具备了规模化与可复制性。规则权重与阈值持续迭代，高潜名单的命中率随之提升。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  <!-- skills -->
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="no" aria-hidden="true">04</span><h2>专业技能</h2><span class="en" aria-hidden="true">Skills</span></div>
+    <div class="skills">
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">01</span><h3>产品 / 项目能力</h3></div>
+        <p>需求理解与拆解，设计产品流程与 SOP，推动项目从 0 到 1 落地闭环；做指标拆解与数据复盘，拉着运营、内容、设计、技术一起往前走。</p>
+        <div class="tags"><span class="tag">需求拆解</span><span class="tag">流程与 SOP</span><span class="tag">0 到 1</span><span class="tag">跨团队协作</span></div></article>
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">02</span><h3>AI 产品与场景</h3></div>
+        <p>熟悉 AI 内容生产、创作者增长、海外矩阵号三个业务场景，能定义产品指标与效果验收标准，比如内容—创作者双维度评估和增长 SOP。</p>
+        <div class="tags"><span class="tag">AI 内容生产</span><span class="tag">创作者增长</span><span class="tag">海外矩阵号</span><span class="tag">验收标准</span></div></article>
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">03</span><h3>数据与分析</h3></div>
+        <p>能写 SQL 做业务数据分析——SELECT、JOIN、GROUP BY 等质量校验与统计查询；习惯用数据发现问题、驱动优化，再回头验证效果。</p>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">质量校验</span><span class="tag">指标拆解</span><span class="tag">效果验证</span></div></article>
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">04</span><h3>AI 工具与效率</h3></div>
+        <p>熟练使用 Claude、Codex 等 AI Agent 辅助需求梳理、文档生成、异常归类与复盘；飞书多维表格、Excel、录屏工具和 Office 套件也是日常。</p>
+        <div class="tags"><span class="tag">Claude</span><span class="tag">Codex</span><span class="tag">飞书多维表格</span><span class="tag">Excel</span></div></article>
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">05</span><h3>项目管理工具</h3></div>
+        <p>用 Git 做文档与任务的版本管理；能写 Python 脚本批量处理数据，构建「读表 → 规则校验 → 输出清单」的自动化校验流程。</p>
+        <div class="tags"><span class="tag">Git</span><span class="tag">Python 脚本</span><span class="tag">自动化校验</span></div></article>
+      <article class="skill"><div class="s-head"><span class="s-no" aria-hidden="true">06</span><h3>AI 技术理解</h3></div>
+        <p>理解大模型的能力边界与 Prompt 工程，熟悉 AI Agent 工作流的搭建与落地；有嵌入式 / IoT 与 Python 基础，能和研发、算法聊清技术边界与实现成本。</p>
+        <div class="tags"><span class="tag">大模型边界</span><span class="tag">Prompt 工程</span><span class="tag">Agent 工作流</span><span class="tag">IoT</span></div></article>
+    </div>
+  </section>
 
-        // ─── Motion Canvas (Timeline & Keyframes) ───
-        const canvas = document.getElementById('motionCanvas');
-        const ctx = canvas.getContext('2d');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
-        let width = 0;
-        let height = 0;
-        let dpr = 1;
-        const pointer = { x: 0.5, y: 0.5 };
+  <!-- education -->
+  <section id="education" class="reveal">
+    <div class="sec-head"><span class="no" aria-hidden="true">05</span><h2>教育经历</h2><span class="en" aria-hidden="true">Education</span></div>
+    <div class="edu">
+      <div class="edu-main">
+        <div>
+          <h3>河南牧业经济学院</h3>
+          <div class="major">物联网工程（计算机类）· 本科在读</div>
+          <div class="courses">
+            <div class="c-l">主修课程</div>
+            <div class="tags" style="margin-top:0">
+              <span class="tag">程序设计基础（Python / C）</span><span class="tag">数据结构</span><span class="tag">数据库系统原理</span><span class="tag">计算机网络</span><span class="tag">操作系统</span>
+            </div>
+          </div>
+        </div>
+        <span class="when">2023/09 — 2027/07</span>
+      </div>
+      <div class="award">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-2.6L17 22l-1.5-8"/><path d="m12 6 .9 1.9 2.1.3-1.5 1.5.3 2.1L12 10.8l-1.8 1 .3-2.1L9 8.2l2.1-.3Z"/></svg>
+        <div><div class="a-t">中国大学生计算机设计大赛 · 省级二等奖</div><div class="a-d">在校期间获得</div></div>
+      </div>
+    </div>
+  </section>
 
-        function resizeCanvas() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = canvas.parentElement.offsetWidth;
-            height = canvas.parentElement.offsetHeight;
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
+  <!-- contact -->
+  <section id="contact" class="contact reveal">
+    <div class="contact-panel">
+      <div class="disc" aria-hidden="true"></div>
+      <h2>想聊聊 AI 产品，<br />或者一个正在冷启动的增长问题？</h2>
+      <p class="c-sub">我正在寻找 AI 产品经理方向的机会。邮件和电话都可以，GitHub 上能看到我的日常折腾。</p>
+      <div class="c-rows">
+        <div class="c-row">
+          <span class="c-l">Email</span><span class="c-v">1803336420@qq.com</span>
+          <span class="c-act">
+            <button class="pill-btn" type="button" id="copyMail">
+              <span class="i-slot" aria-hidden="true">
+                <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+              </span><span id="copyLabel">复制邮箱</span>
+            </button>
+            <a class="pill-btn solid" href="mailto:1803336420@qq.com">发邮件</a>
+          </span>
+        </div>
+        <div class="c-row">
+          <span class="c-l">GitHub</span><span class="c-v">github.com/luoyi778778</span>
+          <span class="c-act"><a class="pill-btn trail" href="https://github.com/luoyi778778" target="_blank" rel="noopener">去看看
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" id="copyStatus"></p>
+    </div>
+  </section>
 
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener("pointermove", (event) => {
-            pointer.x = event.clientX / Math.max(window.innerWidth, 1);
-            pointer.y = event.clientY / Math.max(window.innerHeight, 1);
-        });
-        resizeCanvas();
+  <footer>
+    <div class="foot">
+      <span>胡志鹏 · AI 产品经理</span>
+      <span>河南牧业经济学院 物联网工程 2027 届</span>
+      <span class="sp"></span>
+      <a href="#top">回到顶部<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</main>
 
-        function drawDiamond(x, y, size, color) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(Math.PI / 4);
-            ctx.fillStyle = color;
-            ctx.fillRect(-size / 2, -size / 2, size, size);
-            ctx.restore();
-        }
+<script>
+/* theme switch — instant, no surface fades at its own speed */
+var THEMES={superhuman:{n:'A · 清透蓝灰',c:'#e8f1fc'},mercury:{n:'B · MERCURY',c:'#171721'},origin:{n:'C · ORIGIN',c:'#0f1011'}};
+var segBtns=[].slice.call(document.querySelectorAll('[data-set-theme]'));
+function setTheme(t){
+  var root=document.documentElement;
+  root.classList.add('no-trans');
+  root.setAttribute('data-theme',t);
+  document.getElementById('themeName').textContent=THEMES[t].n;
+  document.getElementById('themeColor').setAttribute('content',THEMES[t].c);
+  segBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-theme')===t));});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('no-trans');});});
+}
+segBtns.forEach(function(b){b.addEventListener('click',function(){setTheme(b.getAttribute('data-set-theme'));});});
 
-        function drawCanvas(time) {
-            const tick = time * 0.001 || 0;
-            ctx.clearRect(0, 0, width, height);
+/* mobile menu — grows from its trigger, closed menu leaves the tab order */
+var menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+function setMenu(open,refocus){
+  menu.classList.toggle('open',open);
+  if(open){menu.removeAttribute('inert');}else{menu.setAttribute('inert','');}
+  menuBtn.setAttribute('aria-expanded',String(open));
+  menuBtn.setAttribute('aria-label',open?'关闭导航菜单':'打开导航菜单');
+  if(!open&&refocus)menuBtn.focus();
+}
+menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+menu.addEventListener('click',function(e){
+  if(e.target.closest('a'))setMenu(false);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false,true);
+});
+document.addEventListener('click',function(e){
+  if(menu.classList.contains('open')&&!e.target.closest('.nav'))setMenu(false);
+});
 
-            // Subtle slanted grid
-            const gridGap = width < 680 ? 58 : 82;
-            ctx.strokeStyle = "rgba(21, 21, 21, 0.05)";
-            ctx.lineWidth = 1;
-            for (let x = -gridGap; x < width + gridGap; x += gridGap) {
-                ctx.beginPath();
-                ctx.moveTo(x + Math.sin(tick) * 10, 0);
-                ctx.lineTo(x - 34, height);
-                ctx.stroke();
-            }
+/* project flow — a real tablist: arrows move, panel keeps its height */
+var FLOW=[
+ {t:'线索发现',d:'不再靠人工在大海里捞人。先把「缺种子创作者」这个痛点拆成明确的采集目标，用自动化方式替代人工海选，线索采集、筛选、触达、转化各有阶段目标与优先级。'},
+ {t:'AI 初筛',d:'把 AI 识别与初筛能力落到内容增长场景：按内容—创作者双维度评估体系打分，规则权重与阈值持续迭代，「选谁合作」从主观经验变成 AI 可执行的量化决策标准。'},
+ {t:'人工复核',d:'AI 过完第一遍，人再确认关键判断。各环节的流转标准事先明确，复核不是重新做一遍，而是把机器拿不准的边界情况兜住。'},
+ {t:'BD 触达',d:'和算法、运营、BD 团队对齐口径与节奏，触达话术也沉淀成标准件。高潜名单命中率上去了，BD 的时间就花在真正值得聊的人身上。'},
+ {t:'转化使用',d:'方案从设计真正跑到业务线上，形成从拉新到激活的可追踪增长链路。评估规则、审核标准、触达话术写成 AI 增长 SOP 与运营手册，单条线索处理成本降低约 70%。'}
+];
+var flowBox=document.getElementById('flowSteps'),tabs=[];
+FLOW.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.type='button';b.className='step';b.id='flowTab'+i;
+  b.setAttribute('role','tab');b.setAttribute('aria-controls','flowPanel');
+  b.setAttribute('aria-selected',String(i===1));b.tabIndex=i===1?0:-1;
+  b.innerHTML='<span class="s-no">STEP 0'+(i+1)+'</span>'
+    +(i<4?'<svg class="s-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>':'')
+    +'<svg class="s-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>'
+    +'<span class="s-t">'+s.t+'</span>';
+  b.addEventListener('click',function(){showStep(i);});
+  b.addEventListener('keydown',function(e){
+    var n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%FLOW.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+FLOW.length)%FLOW.length;
+    else if(e.key==='Home')n=0;
+    else if(e.key==='End')n=FLOW.length-1;
+    if(n!==null){e.preventDefault();showStep(n);tabs[n].focus();}
+  });
+  flowBox.appendChild(b);tabs.push(b);
+});
+function showStep(i){
+  tabs.forEach(function(c,j){c.setAttribute('aria-selected',String(i===j));c.tabIndex=i===j?0:-1;});
+  document.getElementById('flowPanel').setAttribute('aria-labelledby','flowTab'+i);
+  document.getElementById('flowTitle').textContent=(i+1)+' · '+FLOW[i].t;
+  document.getElementById('flowText').textContent=FLOW[i].d;
+}
+showStep(1);
 
-            // Timeline Tracks & Blocks
-            const baseY = height * 0.2 + pointer.y * 34;
-            const colors = ["#151515", "#ff775f", "#87e6c0", "#92cfff", "#f2d95c"];
-            for (let i = 0; i < 7; i += 1) {
-                const y = baseY + i * 58;
-                const start = ((tick * 46 + i * 120) % (width + 240)) - 180;
-                
-                // Track line
-                ctx.strokeStyle = i % 2 ? "rgba(21,21,21,.15)" : "rgba(21,21,21,.25)";
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.lineTo(width, y);
-                ctx.stroke();
+/* copy email — success only after the clipboard confirms, in a fixed slot */
+var copyBtn=document.getElementById('copyMail'),copyLabel=document.getElementById('copyLabel'),
+    copyStatus=document.getElementById('copyStatus'),copyTimer=null;
+function copyFeedback(ok){
+  clearTimeout(copyTimer);
+  copyBtn.classList.toggle('done',ok);
+  copyLabel.textContent=ok?'已复制':'复制失败';
+  copyStatus.textContent=ok?'邮箱已复制到剪贴板':'复制没有成功，请手动选择邮箱地址复制';
+  copyTimer=setTimeout(function(){
+    copyBtn.classList.remove('done');copyLabel.textContent='复制邮箱';copyStatus.textContent='';
+  },2200);
+}
+copyBtn.addEventListener('click',function(){
+  var mail='1803336420@qq.com';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(mail).then(function(){copyFeedback(true);},function(){fallbackCopy(mail);});
+  }else fallbackCopy(mail);
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);copyBtn.focus();copyFeedback(ok);
+  }
+});
 
-                // Timeline Block
-                ctx.fillStyle = colors[i % colors.length];
-                ctx.globalAlpha = i === 0 ? 0.72 : 0.56;
-                ctx.fillRect(start, y - 8, 118 + i * 8, 16);
-                
-                // Keyframe Diamond
-                drawDiamond(start + 154, y, 12, colors[(i + 1) % colors.length]);
-                ctx.globalAlpha = 1;
-            }
+/* reveal once + scrollspy */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.04,rootMargin:'0px 0px 10% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  /* keyboard focus never lands on a section that is still fading in */
+  document.addEventListener('focusin',function(e){
+    var s=e.target.closest&&e.target.closest('.reveal');
+    if(s)s.classList.add('in');
+  });
 
-            // Abstract loop/spiral
-            const centerX = width * (0.72 + (pointer.x - 0.5) * 0.06);
-            const centerY = height * 0.48;
-            ctx.strokeStyle = "rgba(21,21,21,.6)";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            for (let i = 0; i < 90; i += 1) {
-                const angle = i * 0.22 + tick * 0.7;
-                const radius = 34 + i * 2.3;
-                const x = centerX + Math.cos(angle) * radius;
-                const y = centerY + Math.sin(angle * 0.74) * radius * 0.36;
-                if (i === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-
-            requestAnimationFrame(drawCanvas);
-        }
-
-        // Start animation
-        requestAnimationFrame(drawCanvas);
-    </script>
+  var links={};
+  document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&links[e.target.id]){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('on');links[k].removeAttribute('aria-current');});
+        links[e.target.id].classList.add('on');links[e.target.id].setAttribute('aria-current','true');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  ['about','experience','project','skills','education','contact'].forEach(function(id){
+    var el=document.getElementById(id);if(el)spy.observe(el);
+  });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+</script>
 </body>
 </html>
