@@ -6,11 +6,11 @@
 <link rel="icon" href="data:," />
 <title>胡志鹏 · AI 产品经理</title>
 <meta name="description" content="胡志鹏的个人网页：AI 产品经理方向，AI 内容生产、创作者增长与海外矩阵号业务经验。" />
-<meta name="theme-color" id="themeColor" content="#e8f1fc" />
+<meta name="theme-color" id="themeColor" content="#f2f0eb" />
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -63,41 +63,37 @@ p{text-wrap:pretty}
   --num:var(--ink);
   --chip:rgba(237,237,243,.07);--chip-ink:#cfcfdc;--press:rgba(237,237,243,.14);
 }
-/* A · 清透蓝灰 (default) — editorial layout, restrained blue-grey glass.
-   Shadows tint toward the blue-grey base instead of neutral grey. */
+/* A · Superhuman (default) — Refero DESIGN.md 原版：
+   Warm Parchment #f2f0eb 画布、Ink Charcoal #292827、Stone Gray #666666、
+   Soft Mist #e3e3e2 发丝线、Midnight Wine #421d24 唯一彩色按钮、
+   Lilac Mist #d4c7ff 次级面、Royal Violet #714cb6 只给行内链接。
+   标题 460 字重，卡片白底无投影，靠边框对比分层。 */
 [data-theme="superhuman"]{
   color-scheme:light;
-  --bg:#e8f1fc;--bg2:#dbeafe;--surface:rgba(255,255,255,.66);--surface2:#ffffff;--surface3:rgba(255,255,255,.72);
-  --ink:#172554;--muted:#3e4e6e;--faint:#4b5c7d;--line:rgba(23,37,84,.11);--line2:rgba(23,37,84,.20);
-  --glass:rgba(255,255,255,.64);
-  --btn:#1d4ed8;--btn-ink:#ffffff;--btn-hover:#1a45c2;--btn-active:#1e40af;--focus:#1d4ed8;--sel:rgba(20,184,166,.28);
-  --accent:#1d4ed8;--dot:#0d9488;
-  --display:var(--sans);--display-w:300;--display-ls:-.015em;
-  --label-f:var(--sans);--label-ls:.14em;
-  --r:22px;--r-s:14px;--pill:999px;
-  --hero-ink:#172554;--hero-muted:#38486a;
-  --hero-bg:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,0) 46%),linear-gradient(160deg,#f8fcff 0%,#dbeafe 56%,#ccfbf1 112%);
-  --grid:rgba(23,37,84,.045);
-  --disc:radial-gradient(circle at 50% 50%,rgba(20,184,166,.26) 0 15%,rgba(59,130,246,.16) 16% 36%,rgba(59,130,246,0) 68%);
-  --ridge1:rgba(147,197,253,.34);--ridge2:rgba(96,165,250,.20);--ridge3:rgba(20,184,166,.15);--ridge-op:1;--fog:rgba(255,255,255,.62);
-  --tile1:rgba(255,255,255,.62);--tile2:rgba(255,255,255,.62);--tile3:rgba(204,251,241,.50);
-  --tile-ink:var(--ink);--tile-muted:var(--muted);
-  --elev:0 0 0 1px rgba(23,37,84,.07),inset 0 1px 0 rgba(255,255,255,.92),0 1px 2px rgba(30,64,175,.05),0 18px 44px rgba(29,78,216,.09);
-  --elev-glass:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.72),0 1px 2px rgba(30,64,175,.06),0 16px 40px rgba(29,78,216,.11);
-  --elev-btn:0 0 0 1px rgba(255,255,255,.14) inset,0 1px 2px rgba(30,64,175,.18),0 10px 24px rgba(29,78,216,.24);
-  --num:#1d4ed8;
-  --chip:rgba(29,78,216,.07);--chip-ink:#2c3a5c;--press:rgba(29,78,216,.14);
+  --bg:#f2f0eb;--bg2:#f2f0eb;--surface:#ffffff;--surface2:#ffffff;--surface3:#f2f0eb;
+  --ink:#292827;--muted:#666666;--faint:#666666;--line:#e3e3e2;--line2:#e3e3e2;
+  --glass:transparent;
+  --btn:#421d24;--btn-ink:#ffffff;--btn-hover:#421d24;--btn-active:#421d24;--focus:#421d24;--sel:#d4c7ff;
+  --accent:#421d24;--dot:#421d24;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --display:var(--sans);--display-w:460;--display-ls:-.028em;
+  --label-f:var(--sans);--label-ls:0;
+  --r:16px;--r-s:8px;--pill:999px;
+  --hero-ink:#292827;--hero-muted:#666666;
+  --hero-bg:#f2f0eb;
+  --grid:transparent;
+  --disc:none;
+  --ridge1:transparent;--ridge2:transparent;--ridge3:transparent;--ridge-op:0;--fog:transparent;
+  --tile1:#f2f0eb;--tile2:#f2f0eb;--tile3:#f2f0eb;
+  --tile-ink:#292827;--tile-muted:#666666;
+  --elev:0 0 0 1px #e3e3e2;
+  --elev-glass:0 0 0 1px #e3e3e2;
+  --elev-btn:none;
+  --num:#421d24;
+  --chip:#ffffff;--chip-ink:#292827;--press:#e3e3e2;
 }
-[data-theme="superhuman"] body{background:radial-gradient(1100px 520px at 82% -80px,rgba(153,246,228,.38),rgba(153,246,228,0) 62%),linear-gradient(168deg,#f8fcff 0%,#e8f1fd 38%,#dbeafe 72%,#dcf5ef 100%)}
-[data-theme="superhuman"] .keystrip,[data-theme="superhuman"] .c-rows{background:rgba(255,255,255,.60)}
-[data-theme="superhuman"] .key+.key{border-left-color:rgba(23,37,84,.10)}
-[data-theme="superhuman"] .c-row+.c-row{border-top-color:rgba(23,37,84,.09)}
-[data-theme="superhuman"] .btn-glass{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.78),0 6px 18px rgba(29,78,216,.08)}
-[data-theme="superhuman"] .pill-btn{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.80)}
-[data-theme="superhuman"] .pill-btn.solid{background:var(--btn);box-shadow:var(--elev-btn)}
-[data-theme="superhuman"] .status-pill{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.82)}
-/* A identifier in the theme switch: blue-grey dot, in every theme */
-.seg button[data-set-theme="superhuman"] .t-dot{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:linear-gradient(135deg,#93c5fd,#14b8a6)}
+/* A identifier in the theme switch: Midnight Wine dot, in every theme */
+.seg button[data-set-theme="superhuman"] .t-dot{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#421d24}
 /* C · Origin */
 [data-theme="origin"]{
   color-scheme:dark;
@@ -143,7 +139,7 @@ p{text-wrap:pretty}
 .nav-links a.on::after{opacity:1;transform:scale(1)}
 .nav-links a:active{background:var(--press);color:var(--ink)}
 .theme-box{display:flex;align-items:center;gap:10px;margin-left:4px}
-.theme-name{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);white-space:nowrap;width:108px;text-align:right}
+.theme-name{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);white-space:nowrap;width:124px;text-align:right}
 .seg{display:flex;padding:3px;gap:2px;border-radius:var(--pill);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button{position:relative;border:0;background:transparent;color:var(--muted);width:44px;height:44px;border-radius:var(--pill);font-family:var(--mono);font-size:13px;font-weight:500;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
 .seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);font-weight:700;box-shadow:var(--elev-btn)}
@@ -210,7 +206,7 @@ h1 .role::before{content:"";width:40px;height:2px;border-radius:2px;background:v
 .key{padding:26px 28px 24px;min-width:0}
 .key+.key{border-left:1px solid rgba(255,255,255,.16)}
 .key .k-v{font-family:var(--display);font-size:27px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
-[data-theme="superhuman"] .key .k-v,[data-theme="origin"] .key .k-v{font-weight:400}
+[data-theme="origin"] .key .k-v{font-weight:400}
 .key .k-v small{font-size:15px;color:var(--hero-muted);font-weight:400}
 .key .k-l{margin-top:7px;font-size:13.5px;line-height:1.6;color:var(--hero-muted)}
 
@@ -256,7 +252,7 @@ section{padding:104px 0 0}
 .job .when{font-family:var(--mono);font-size:13px;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
 .job .role{color:var(--muted);font-size:14px;margin-top:6px}
 .job h3{margin:0;font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.01em;line-height:1.35}
-[data-theme="superhuman"] .job h3,[data-theme="origin"] .job h3{font-weight:400}
+[data-theme="origin"] .job h3{font-weight:400}
 .job .ctx{margin:16px 0 0;color:var(--muted);max-width:780px}
 .job .ctx strong{color:var(--ink);font-weight:500}
 .job-rows{margin-top:26px;border-top:1px solid var(--line)}
@@ -311,7 +307,7 @@ section{padding:104px 0 0}
 [data-theme="origin"] .tile{color:var(--tile-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .tile .t-l{font-family:var(--label-f);font-size:11.5px;letter-spacing:var(--label-ls);text-transform:uppercase;opacity:.68}
 .tile h4{margin:14px 0 0;font-family:var(--display);font-size:21px;font-weight:500;line-height:1.45}
-[data-theme="superhuman"] .tile h4,[data-theme="origin"] .tile h4{font-weight:400}
+[data-theme="origin"] .tile h4{font-weight:400}
 .tile ul{list-style:none;margin:18px 0 0;padding:0}
 .tile li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 [data-theme="origin"] .tile li{color:var(--tile-muted);border-top-color:rgba(255,255,255,.14)}
@@ -326,7 +322,7 @@ section{padding:104px 0 0}
 .skill .s-head{display:flex;align-items:baseline;gap:14px}
 .skill .s-no{font-family:var(--mono);font-size:12px;color:var(--dot);letter-spacing:.06em}
 .skill h3{margin:0;font-family:var(--display);font-size:20px;font-weight:500}
-[data-theme="superhuman"] .skill h3,[data-theme="origin"] .skill h3{font-weight:400}
+[data-theme="origin"] .skill h3{font-weight:400}
 .skill p{color:var(--muted);font-size:15.5px;margin:14px 0 0}
 .skill .tags{margin-top:20px}
 
@@ -334,7 +330,7 @@ section{padding:104px 0 0}
 .edu{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .edu-main{display:grid;grid-template-columns:1fr auto;gap:32px;padding:44px 6px 36px;align-items:start}
 .edu h3{margin:0;font-family:var(--display);font-size:clamp(24px,3.4vw,32px);font-weight:500;letter-spacing:-.01em}
-[data-theme="superhuman"] .edu h3,[data-theme="origin"] .edu h3{font-weight:400}
+[data-theme="origin"] .edu h3{font-weight:400}
 .edu .major{color:var(--muted);margin-top:8px;font-size:16px}
 .edu .when{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;padding-top:10px}
 .edu .courses{margin-top:28px}
@@ -383,6 +379,93 @@ footer{padding:36px 0 56px}
 .foot a svg{width:14px;height:14px}
 .foot a:active{color:var(--ink)}
 
+
+/* ---------- A · Superhuman components (DESIGN.md 原版) ---------- */
+[data-theme="superhuman"] body{font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:#f2f0eb;letter-spacing:0}
+/* nav: transparent sticky header, blur(12px), 1px Soft Mist bottom border — no glass pill */
+[data-theme="superhuman"] .nav{top:0;margin-top:0;max-width:none;padding:0;background:transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+[data-theme="superhuman"] .nav.scrolled{border-bottom-color:#e3e3e2}
+[data-theme="superhuman"] .nav-bar{max-width:1200px;margin:0 auto;min-height:64px;padding:8px max(24px,env(safe-area-inset-right,0px)) 8px max(24px,env(safe-area-inset-left,0px));border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+[data-theme="superhuman"] .brand b{font-weight:700}
+[data-theme="superhuman"] .nav-links a{color:#292827;font-weight:460;font-size:16px;border-radius:8px}
+[data-theme="superhuman"] .nav-links a.on{background:#ffffff;box-shadow:inset 0 0 0 1px #e3e3e2}
+[data-theme="superhuman"] .seg{background:#ffffff}
+[data-theme="superhuman"] .mobile-menu{background:#ffffff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e2;-webkit-backdrop-filter:none;backdrop-filter:none;left:16px;right:16px}
+[data-theme="superhuman"] .mobile-menu a{border-radius:8px}
+/* hero: flat parchment editorial opening, no gradient, no abstract shapes, no panel */
+[data-theme="superhuman"] .hero{padding-top:0}
+[data-theme="superhuman"] .hero-panel{background:#f2f0eb;border-radius:0;box-shadow:none;overflow:visible}
+[data-theme="superhuman"] .hero-panel::before,[data-theme="superhuman"] .contact-panel::before{display:none}
+[data-theme="superhuman"] .disc,[data-theme="superhuman"] .ridges,[data-theme="superhuman"] .fogband{display:none}
+[data-theme="superhuman"] .hero-inner{padding:clamp(48px,8vw,96px) 0 0}
+[data-theme="superhuman"] .eyebrow{font-size:14px;text-transform:none;color:#666666}
+[data-theme="superhuman"] .status-pill{background:#d4c7ff;color:#292827;box-shadow:none;font-weight:460}
+[data-theme="superhuman"] .status-pill i{background:#421d24;box-shadow:none}
+[data-theme="superhuman"] h1{font-size:clamp(48px,7vw,64px);font-weight:460;letter-spacing:-.028em;line-height:1.08}
+[data-theme="superhuman"] h1 .role{font-weight:460;letter-spacing:-.014em}
+[data-theme="superhuman"] .hero-line{font-weight:460;color:#666666}
+[data-theme="superhuman"] .hero-line strong{font-weight:540;color:#292827}
+/* buttons: wine primary 16px radius ~48px; lilac outlined secondary 8px */
+[data-theme="superhuman"] .btn{min-height:48px;border-radius:16px;font-weight:460;font-size:16px}
+[data-theme="superhuman"] .btn-primary{background:#421d24;color:#ffffff;box-shadow:none}
+[data-theme="superhuman"] .btn-glass{background:#d4c7ff;color:#292827;border:1px solid #292827;border-radius:8px;box-shadow:none}
+/* key strip: white floating card on parchment, 16px, hairline, no shadow */
+[data-theme="superhuman"] .keystrip{margin:0;border-radius:16px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px #e3e3e2}
+[data-theme="superhuman"] .key+.key{border-left:1px solid #e3e3e2}
+[data-theme="superhuman"] .key .k-v{font-weight:460;letter-spacing:-.014em}
+[data-theme="superhuman"] .key .k-l{color:#666666}
+/* sections: 64-96px rhythm, 48px/460 headings, quiet labels */
+[data-theme="superhuman"] section{padding-top:clamp(64px,9vw,96px)}
+[data-theme="superhuman"] .sec-head h2{font-weight:460;letter-spacing:-.027em}
+[data-theme="superhuman"] .sec-head .en,[data-theme="superhuman"] .proj-head .p-tag,[data-theme="superhuman"] .tile .t-l,[data-theme="superhuman"] .c-row .c-l{text-transform:none;letter-spacing:0}
+[data-theme="superhuman"] .about-big{font-weight:460}
+[data-theme="superhuman"] .about-big em{color:#292827;text-decoration:underline;text-decoration-color:#d4c7ff;text-decoration-thickness:3px;text-underline-offset:5px}
+[data-theme="superhuman"] .job h3{font-weight:460;letter-spacing:-.022em}
+[data-theme="superhuman"] .edu h3{font-weight:460}
+[data-theme="superhuman"] .skill h3,[data-theme="superhuman"] .tile h4,[data-theme="superhuman"] .principle h3{font-weight:540}
+[data-theme="superhuman"] .tag{background:#ffffff}
+/* project: white card lifts off parchment by border contrast alone */
+[data-theme="superhuman"] .project-panel{background:#ffffff;border-radius:16px;box-shadow:0 0 0 1px #e3e3e2}
+[data-theme="superhuman"] .big-num .n{font-weight:460;color:#421d24;letter-spacing:-.028em}
+[data-theme="superhuman"] .step{background:#ffffff;border-radius:8px;box-shadow:inset 0 0 0 1px #e3e3e2}
+[data-theme="superhuman"] .step[aria-selected="true"]{background:#d4c7ff;color:#292827;box-shadow:inset 0 0 0 1px #e3e3e2}
+[data-theme="superhuman"] .flow-detail{background:#f2f0eb;border-radius:16px}
+[data-theme="superhuman"] .tile{border-radius:16px}
+[data-theme="superhuman"] .award{background:#ffffff;border-radius:16px}
+/* contact: Midnight Wine ground (footer surface), white text, no decoration */
+[data-theme="superhuman"] .contact-panel{background:#421d24;color:#ffffff;border-radius:16px;box-shadow:none}
+[data-theme="superhuman"] .contact-panel h2{font-weight:460;letter-spacing:-.027em;color:#ffffff}
+[data-theme="superhuman"] .contact-panel .c-sub{color:rgba(255,255,255,.75);font-weight:460}
+[data-theme="superhuman"] .c-rows{background:transparent;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-theme="superhuman"] .c-row+.c-row{border-top:1px solid rgba(255,255,255,.22)}
+[data-theme="superhuman"] .c-row .c-l{color:rgba(255,255,255,.70)}
+[data-theme="superhuman"] .c-row .c-v{color:#ffffff;font-weight:460}
+[data-theme="superhuman"] .pill-btn{background:#d4c7ff;color:#292827;border:1px solid #292827;border-radius:8px;box-shadow:none;font-weight:460}
+[data-theme="superhuman"] .pill-btn.solid{background:#ffffff;color:#421d24;border:0;border-radius:16px;box-shadow:none}
+[data-theme="superhuman"] #copyMail.done{color:#292827}
+/* violet is for inline links only */
+[data-theme="superhuman"] .foot a{color:#714cb6}
+@media (max-width:980px){
+  [data-theme="superhuman"] .key:nth-child(3){border-left:0}
+  [data-theme="superhuman"] .key:nth-child(n+3){border-top:1px solid #e3e3e2}
+}
+@media (max-width:640px){
+  [data-theme="superhuman"] .nav-bar{padding:6px 12px 6px 16px}
+  [data-theme="superhuman"] .hero-inner{padding:48px 0 0}
+  [data-theme="superhuman"] .keystrip{margin:0;border-radius:16px}
+  [data-theme="superhuman"] .contact-panel{border-radius:16px}
+  [data-theme="superhuman"] .project-panel{border-radius:16px}
+}
+@media (hover:hover) and (pointer:fine){
+  [data-theme="superhuman"] .btn-glass:hover{background:#d4c7ff;text-decoration:underline;text-underline-offset:4px}
+  [data-theme="superhuman"] .btn-primary:hover{background:#421d24}
+  [data-theme="superhuman"] .pill-btn:hover{background:#d4c7ff;text-decoration:underline;text-underline-offset:4px}
+  [data-theme="superhuman"] .pill-btn.solid:hover{background:#ffffff}
+  [data-theme="superhuman"] .step:not([aria-selected="true"]):hover{box-shadow:inset 0 0 0 1px #292827}
+  [data-theme="superhuman"] .foot a:hover{color:#714cb6;text-decoration:underline;text-underline-offset:4px}
+  [data-theme="superhuman"] .nav-links a:hover{background:#ffffff}
+}
+
 /* hover only where hover is real — taps don't leave sticky states */
 @media (hover:hover) and (pointer:fine){
   .nav-links a:hover{color:var(--ink);background:var(--chip)}
@@ -391,13 +474,11 @@ footer{padding:36px 0 56px}
   .mobile-menu a:hover{background:var(--chip)}
   .btn-primary:hover{background:var(--btn-hover);transform:translateY(-1px)}
   .btn-glass:hover{background:rgba(255,255,255,.20);transform:translateY(-1px)}
-  [data-theme="superhuman"] .btn-glass:hover{background:rgba(255,255,255,.84)}
   .btn:active{transform:scale(.96)}
   .step:not([aria-selected="true"]):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),0 8px 20px rgba(23,37,84,.08)}
   .step:active{transform:scale(.985)}
   .pill-btn:hover{background:rgba(255,255,255,.20)}
-  [data-theme="superhuman"] .pill-btn:hover{background:rgba(255,255,255,.88)}
-  .pill-btn.solid:hover,[data-theme="superhuman"] .pill-btn.solid:hover{background:var(--btn-hover)}
+  .pill-btn.solid:hover{background:var(--btn-hover)}
   .pill-btn:active{transform:scale(.96)}
   .foot a:hover{color:var(--ink)}
 }
@@ -421,7 +502,6 @@ footer{padding:36px 0 56px}
   .keystrip{grid-template-columns:1fr 1fr}
   .key:nth-child(3){border-left:0}
   .key:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
-  [data-theme="superhuman"] .key:nth-child(n+3){border-top-color:rgba(23,37,84,.10)}
 }
 @media (max-width:640px){
   .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -488,9 +568,9 @@ footer{padding:36px 0 56px}
       <a href="#about">关于</a><a href="#experience">经历</a><a href="#project">项目</a><a href="#skills">技能</a><a href="#education">教育</a><a href="#contact">联系</a>
     </nav>
     <div class="theme-box">
-      <span class="theme-name" id="themeName" aria-hidden="true">A · 清透蓝灰</span>
+      <span class="theme-name" id="themeName" aria-hidden="true">A · Superhuman</span>
       <div class="seg" role="group" aria-label="切换页面风格">
-        <button type="button" data-set-theme="superhuman" aria-pressed="true" title="A · 清透蓝灰：白到浅蓝，磨砂玻璃横栏" aria-label="风格 A，清透蓝灰">A<span class="t-dot" aria-hidden="true"></span></button>
+        <button type="button" data-set-theme="superhuman" aria-pressed="true" title="A · Superhuman：暖羊皮纸编辑风，深酒红主按钮" aria-label="风格 A，Superhuman 暖羊皮纸">A<span class="t-dot" aria-hidden="true"></span></button>
         <button type="button" data-set-theme="mercury" aria-pressed="false" title="B · Mercury：近黑石墨与钴蓝" aria-label="风格 B，Mercury 近黑石墨">B</button>
         <button type="button" data-set-theme="origin" aria-pressed="false" title="C · Origin：夜间画廊与轻衬线" aria-label="风格 C，Origin 夜间画廊">C</button>
       </div>
@@ -502,7 +582,7 @@ footer{padding:36px 0 56px}
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="手机导航" inert>
     <a href="#about">关于</a><a href="#experience">工作经历</a><a href="#project">重点项目</a><a href="#skills">专业技能</a><a href="#education">教育</a><a href="#contact">联系</a>
-    <p class="mm-theme">右上角 A / B / C 可以切换整页风格：A 清透蓝灰 · B Mercury 近黑石墨 · C Origin 夜间画廊。</p>
+    <p class="mm-theme">右上角 A / B / C 可以切换整页风格：A Superhuman 暖羊皮纸 · B Mercury 近黑石墨 · C Origin 夜间画廊。</p>
   </nav>
 </header>
 
@@ -734,7 +814,7 @@ footer{padding:36px 0 56px}
 
 <script>
 /* theme switch — instant, no surface fades at its own speed */
-var THEMES={superhuman:{n:'A · 清透蓝灰',c:'#e8f1fc'},mercury:{n:'B · MERCURY',c:'#171721'},origin:{n:'C · ORIGIN',c:'#0f1011'}};
+var THEMES={superhuman:{n:'A · Superhuman',c:'#f2f0eb'},mercury:{n:'B · MERCURY',c:'#171721'},origin:{n:'C · ORIGIN',c:'#0f1011'}};
 var segBtns=[].slice.call(document.querySelectorAll('[data-set-theme]'));
 function setTheme(t){
   var root=document.documentElement;
@@ -746,6 +826,9 @@ function setTheme(t){
   requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('no-trans');});});
 }
 segBtns.forEach(function(b){b.addEventListener('click',function(){setTheme(b.getAttribute('data-set-theme'));});});
+
+/* nav hairline fades in once content scrolls underneath */
+(function(){var nav=document.querySelector('.nav');function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8);}window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
 
 /* mobile menu — grows from its trigger, closed menu leaves the tab order */
 var menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
